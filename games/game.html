@@ -381,6 +381,11 @@ details[open] summary:after{transform:translateY(.1em) rotate(225deg)}
     <path d="M5 46L24 29H34L53 46M5 14L29 34L53 14Z" fill="var(--pink)"/>
     <use href="#heart" x="22" y="24" fill="#fff"/>
   </g>
+  <g id="handset">
+    <path d="M11 6Q16 3 19 9L24 19Q25 22 22 24L18 27Q23 36 32 40L36 35Q38 32 41 34L51 39Q56 42 52 47L48 51C36 63-6 21 6 10Z" fill="var(--pink)"/>
+    <path d="M11 12L16 21M39 40L47 44" stroke="white" stroke-width="3"/>
+    <path d="M34 15Q42 16 43 24M34 7Q49 8 51 24"/>
+  </g>
   <g id="mystery">
     <path d="M33 39L39 33L53 47Q56 51 50 54Q48 55 46 52Z" fill="var(--pink)"/>
     <circle cx="23" cy="23" r="18" fill="var(--lilac)"/>
@@ -438,6 +443,7 @@ const rounds = [
       ['Celebrity crush','Jacob Elordi','Timothée Chalamet'],
       ['A free Sunday','Sleep in','Brunch out'],
       ['Hricha’s cheap thrills','True crime','Horror'],
+      ['Hricha’s new device fails. Would she rather…','Write an email to customer service','Make a persuasive phone call to customer service'],
       ['On the dance floor','Bollywood hits','2000s pop'],
       ['A love note','Handwritten letter','Midnight voice note'],
       ['After the wedding','Straight to bed','Let the parties begin!']
@@ -585,6 +591,7 @@ function roundResults(data){
     'Scenic train ride':'train','Highway drive':'roadtrip','Celebrity crush':'crush','A free Sunday':'sunday',
     'On the dance floor':'disco','Honeymoon views':'views','A love note':'letter','After the wedding':'rings',
     'True crime':'mystery','Horror':'ghost',
+    'Write an email to customer service':'letter','Make a persuasive phone call to customer service':'handset',
     'Pizza Margherita':'pizza','Sleep in':'sleep','Sunny beaches':'beach','Midnight voice note':'voice',
     'Beach baby':'beach','Mountain girl':'views','Hot cocoa':'cocoa','Hot chocolate':'cocoa',
     'Hricha’s perfect chai contains…':'chai','Food':'food','Dessert':'dessert',

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8eb">
+<title>What would Hricha like?</title>
+<style>
+:root{--wine:#64162c;--red:#bd233e;--paper:#fff8eb;--pink:#ffbacc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--wine);font:16px/1.45 "Avenir Next",Arial,sans-serif}
+body:before,body:after{content:"";position:fixed;top:0;bottom:0;width:clamp(12px,3vw,42px);background:radial-gradient(ellipse 100% 50% at left center,var(--pink) 98%,transparent 100%) left top/100% 54px repeat-y;pointer-events:none}
+body:before{left:0}body:after{right:0;transform:scaleX(-1)}
+header{display:flex;align-items:center;justify-content:space-between;position:absolute;inset:24px 7% auto}
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer;touch-action:manipulation;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #d85778;outline-offset:4px}
+.small,small{font:bold 11px/1.4 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+#brand{padding:0;display:flex;align-items:center;gap:9px}
+#brand span{font:24px Georgia;color:var(--red);transform:rotate(-12deg)}
+#help{border:1.4px solid;border-radius:50%;width:32px;height:32px;font:italic bold 20px Georgia}
+main{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:84px 8% 48px;text-align:center;overflow:hidden}
+section{width:min(100%,430px);min-width:0;animation:appear .28s ease}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}}
+#toast{display:block;margin:0 auto 10px;height:clamp(120px,24svh,225px);max-width:100%;color:var(--red)}
+h1,h2,h3{font:normal clamp(44px,11vw,68px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:0 0 28px;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(42px,12.8vw,76px);margin-bottom:clamp(30px,5svh,54px)}
+em{color:var(--red);font-weight:400}
+h1 em{position:relative}
+h1 em:after{content:"";position:absolute;left:0;right:-3%;bottom:-.11em;height:.14em;border-top:3px solid;border-radius:50%;transform:rotate(-4deg)}
+h3{font-size:36px;margin:12px 0}
+p{margin:16px auto 24px;max-width:32ch}
+.btn,input{display:block;width:min(310px,100%);margin:12px auto;border-radius:40px;border:1.5px solid var(--wine);padding:15px;text-align:center}
+.btn{background:var(--wine);color:var(--paper);transition:transform .15s}
+.alt{color:var(--wine);background:transparent}
+.btn:active{transform:scale(.97)}
+.link{font-size:14px;padding:10px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+small{display:block;color:var(--red);margin-bottom:20px}
+input{border-radius:12px;background:#fffdf7}
+#code{text-transform:uppercase;letter-spacing:.16em}
+.row{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:14px 0;border-bottom:1px solid #64162c36;gap:12px;overflow-wrap:anywhere}
+.row:last-of-type{margin-bottom:25px}
+.row b{flex-shrink:0;color:var(--red)}
+dialog{width:min(88%,390px);text-align:center;border:1px solid;border-radius:18px;padding:32px 24px 16px;color:inherit;background:var(--paper)}
+dialog::backdrop{background:#38051b80}
+#card{background:#ffccda;border:1.5px solid;border-radius:22px;position:relative;box-shadow:0 5px var(--wine);padding:45px 10px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(270px,44svh,410px);transform-origin:50% 90%}
+#card:before,#card:after{content:"♥";color:var(--red);position:absolute;font-size:26px;top:12px;left:19px}
+#card:after{inset:auto 19px 12px auto;transform:rotate(180deg)}
+#card h3{font-size:clamp(34px,8vw,48px);margin:0 0 30px;font-style:italic}
+.choices{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;gap:4px}
+.choices button{font:normal clamp(21px,5.6vw,31px)/1.1 Georgia;letter-spacing:-.03em;padding:12px 0;overflow-wrap:anywhere}
+.choices span{display:block;font:30px Georgia;margin-bottom:12px}
+.choices i{font:italic 18px Georgia}
+.choices .dim{opacity:.32}
+progress{display:block;appearance:none;width:100%;height:4px;margin:0 0 20px;border:0;background:#f3d9d5;accent-color:var(--red)}
+progress::-webkit-progress-bar{background:#f3d9d5}
+progress::-webkit-progress-value{background:var(--red)}
+details{margin:20px 0;text-align:left}
+summary{cursor:pointer;font-weight:bold;text-align:center}
+details p{max-width:none;border-bottom:1px solid #64162c30;padding-bottom:10px;margin:12px auto;overflow-wrap:anywhere}
+@media(max-height:680px){header{top:14px}main{padding:66px 8% 18px}#toast{height:110px}h1{font-size:48px;margin-bottom:28px}.btn{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<header><button class="small" id="brand"><span>♥</span> Hricha’s bach</button><button id="help" aria-label="How to play">?</button></header>
+<main id="app"></main>
+<dialog id="rules"><h3>How to play</h3><p>Hello from Chaini!!! I am not here, but I am HERE!!!</p><p>Instructions to play: Hricha joins as Hricha, others join w/ nicknames, all answers are matched to Hricha's (:<br>All the best and have fun!!!!</p><form method="dialog"><button class="btn">Got it</button></form></dialog>
+<template id="art">
+<svg id="toast" viewBox="0 0 300 200" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<defs>
+<g id="coupe">
+<path d="M-51 0Q-42 41 0 43Q40 42 51 0" fill="#fff8eb"/>
+<path d="M-44 15Q-15 9 4 15T44 15Q34 41 0 42Q-30 41-44 15Z" fill="#ff97b2" stroke="none"/>
+<ellipse rx="51" ry="7"/>
+<path d="M-51 0Q-42 41 0 43Q40 42 51 0M-3 44Q2 108-6 115L-26 121Q-28 128 0 127T26 121L6 115Q0 110 3 44M-22 121Q0 124 22 121M-37 12Q-32 24-23 29"/>
+<circle cx="21" cy="16" r="8" fill="#c32843"/><path d="M21 15Q18-10 29-24"/>
+<path d="M0 58C-54 19-43 84 0 58C49 17 49 82 0 58M-2 59Q-22 66-18 86T-34 109M3 59C30 73 3 91 28 98M-25 55L0 58L24 52"/>
+<circle cy="58" r="4" fill="#ffbacc"/>
+</g>
+<path id="star" d="M0-14Q1-1 9 0Q1 1 0 14Q-1 1-9 0Q-1-1 0-14" fill="currentColor" stroke-width="1"/>
+</defs>
+<use href="#coupe" transform="translate(98 47) rotate(21)"/>
+<use href="#coupe" transform="translate(202 47) rotate(-21) scale(-1 1)"/>
+<path d="M149 43C137 29 126 24 133 15Q141 7 149 22Q158 4 166 15C173 24 157 34 149 43" fill="currentColor"/>
+<path d="M145 87l-6 12m13-12 5 10m-30-52-9-6m54 5 8-8"/>
+<use href="#star" x="25" y="95"/><use href="#star" x="274" y="75"/><use href="#star" x="145" y="150"/><use href="#star" transform="translate(168 136) scale(.48)"/>
+</svg>
+</template>
+<script>
+'use strict'
+// Edit these rows before the party. Each row is [prompt, left, right].
+// Hricha's swipes supply the answer key.
+const questions = [
+  ['Chaat break','Pani puri','Dahi puri'],
+  ['One last square','Dark chocolate','Milk chocolate'],
+  ['Italian night','Aglio e olio','Margherita'],
+  ['Window seat','Scenic train ride','Highway drive'],
+  ['Celebrity crush','The one in yellow','The shorter one'],
+  ['A free Sunday','Sleep in','Brunch out'],
+  ['On the dance floor','Bollywood hits','2000s pop'],
+  ['Honeymoon views','Snowy peaks','Sunny beaches'],
+  ['A love note','Handwritten letter','Midnight voice note'],
+  ['After the wedding','Straight to bed','One more dance']
+]
+const $=id=>document.getElementById(id), app=$('app'), total=questions.length
+const safe=str=>String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let mode='', names=['Hricha'], picks=[], answers=[], code='', player='', busy=false
+const btn=(id,title,style='btn')=>`<button id="${id}" class="${style}">${title}</button>`
+const back=()=>btn('back','Back','link')
+function show(html){
+  app.innerHTML='<section>'+html+'</section>'
+  if($('back')) $('back').onclick=reset
+}
+function reset(){location.reload()}
+$('help').onclick=()=>$('rules').showModal()
+$('brand').onclick=()=>{if(!mode||confirm('Leave this game? Your progress will be lost.'))reset()}
+function home(){
+  show($('art').innerHTML+'<h1>What would<br><em>Hricha</em> like?</h1>'+btn('host','Host as Hricha')+btn('join','Join a room','btn alt')+btn('pass','Pass one phone','link'))
+  $('host').onclick=()=>connect(true)
+  $('join').onclick=()=>entry(true)
+  $('pass').onclick=()=>{mode='pass';handoff()}
+}
+function handoff(){
+  if(picks.length>=2){
+    show('<small>'+picks.length+' players finished</small><h2>Anyone <em>else?</em></h2>'+btn('next','Add another friend','btn alt')+btn('reveal','See scores'))
+    $('next').onclick=()=>entry(false)
+    $('reveal').onclick=()=>results(names,picks)
+    return
+  }
+  if(picks.length)return entry(false)
+  show('<small>Pass one phone</small><h2>Hricha goes <em>first.</em></h2><p>Pick your favourites in secret, then pass the phone.</p>'+btn('start','I’m Hricha')+back())
+  $('start').onclick=()=>play('Hricha')
+}
+function entry(live){
+  show(`<small>${live?'Join a room':'Pass to friend '+picks.length}</small><h2>${live?'You’re on':'Who’s'} <em>${live?'the list.':'next?'}</em></h2><form id="entry">${live?'<input id="code" aria-label="Room code" required placeholder="Room code" maxlength="5" pattern="[a-zA-Z0-9]{5}" autocomplete="off">':''}<input required maxlength="18" autocomplete="off" placeholder="Nickname" aria-label="Nickname" id="nick">${btn('go',live?'Join':'Start guessing')}</form>${live?back():''}`)
+  $('entry').onsubmit=e=>{
+    e.preventDefault()
+    let n=$('nick').value.trim()
+    if(!n||taken(n))return alert('Pick another nickname.')
+    if(live){code=$('code').value.toUpperCase();player=n;connect(false)}
+    else{names.push(n);play(n)}
+  }
+}
+const taken=n=>names.some(v=>v.toLowerCase()===n.toLowerCase())
+function play(name){player=name;answers=[];card()}
+function card(){
+  busy=false
+  let i=answers.length,[topic,left,right]=questions[i]
+  show(`<small>${player==='Hricha'?'Your pick, Hricha':safe(player)+' · Guess her pick'} &nbsp; ${i+1} / ${total}</small><progress max="${total}" value="${i+1}"></progress>
+  <div id="card"><h3>${safe(topic)}</h3><div class="choices"><button id="left"><span>←</span>${safe(left)}</button><i>or</i><button id="right"><span>→</span>${safe(right)}</button></div></div><p>Swipe or tap a side</p>${i?btn('undo','Undo last pick','link'):'<div style="height:40px"></div>'}`)
+  const c=$('card')
+  $('left').onclick=()=>choose(0)
+  $('right').onclick=()=>choose(1)
+  if(i)$('undo').onclick=()=>{if(!busy){answers.pop();card()}}
+  let x=null,dx=0
+  c.onpointerdown=e=>{if(!busy&&e.isPrimary){x=e.clientX;dx=0;e.target.setPointerCapture(e.pointerId)}}
+  c.onpointermove=e=>{
+    if(x===null||busy||!e.isPrimary)return
+    dx=e.clientX-x
+    c.style.transform=`translateX(${dx}px) rotate(${dx/16}deg)`
+    $('left').classList.toggle('dim',dx>25)
+    $('right').classList.toggle('dim',dx< -25)
+  }
+  c.onpointercancel=()=>{x=null;c.style.transform='';$('left').className=$('right').className=''}
+  c.onpointerup=e=>{
+    if(x===null||!e.isPrimary)return
+    x=null
+    if(Math.abs(dx)>46)choose(dx>0?1:0)
+    else{
+      if(Math.abs(dx)>10){
+        const block=e=>e.stopPropagation()
+        c.addEventListener('click',block,{capture:true,once:true})
+        setTimeout(()=>c.removeEventListener('click',block,true),0)
+      }
+      c.onpointercancel()
+    }
+  }
+}
+function choose(side){
+  const c=$('card')
+  if(!c||busy)return
+  busy=true
+  c.style.transition='transform .18s,opacity .18s'
+  c.style.transform='translateX('+(side?120:-120)+'%) rotate('+(side?15:-15)+'deg)'
+  c.style.opacity=0
+  answers.push(side)
+  setTimeout(()=>{
+    if(!c.isConnected)return
+    if(answers.length<total)return card()
+    show('<small>'+safe(player)+'</small><h2>Lock them <em>in?</em></h2>'+btn('lock','Lock in my picks')+btn('undo','Undo last pick','link'))
+    $('undo').onclick=()=>{answers.pop();card()}
+    $('lock').onclick=()=>{
+      if(mode==='pass'){picks.push(answers);handoff()}
+      else if(mode==='host'){picks[0]=answers;sync()}
+      else{waiting();channel.send({answers})}
+    }
+  },185)
+}
+document.onkeydown=e=>{if(!$('rules').open&&!e.repeat&&['ArrowLeft','ArrowRight'].includes(e.key))choose(Number(e.key==='ArrowRight'))}
+function results(group,data){
+  finished=true
+  const scores=group.slice(1).map((name,i)=>({name,score:data[i+1].filter((v,j)=>v===data[0][j]).length})).sort((a,b)=>b.score-a.score)
+  const winners=scores.filter(s=>s.score===scores[0].score)
+  show(`<small>${scores.length===1?'How well do you know Hricha?':'Who knows Hricha best?'}</small><h2><em>${winners.length>1?'It’s a tie!':safe(winners[0].name)+'!'}</em></h2>
+  ${scores.map(s=>`<div class="row"><span>${safe(s.name)}</span><b>${s.score} / ${total}</b></div>`).join('')}
+  <details><summary>What did Hricha pick?</summary>${questions.map(([topic,l,r],i)=>{
+    const matches=group.slice(1).filter((_,j)=>data[j+1][i]===data[0][i])
+    return '<p>'+safe(topic)+' · <b>'+safe([l,r][data[0][i]])+'</b><br>Matched by '+(matches.map(safe).join(', ')||'nobody')+'</p>'
+  }).join('')}</details>${btn('again','Play again')}`)
+  $('again').onclick=reset
+}
+// Live play. Only the host collects picks. Guests see scores after everyone locks in.
+let peer,channel,timer,started=false,finished=false,failed=false
+const guests=new Map()
+function fail(message){
+  if(finished||failed)return
+  failed=true
+  clearTimeout(timer)
+  peer?.destroy()
+  show('<h2>Room <em>closed.</em></h2><p>'+safe(message)+'</p>'+btn('retry','Back to start')+btn('offline','Pass one phone','link'))
+  $('retry').onclick=reset
+  $('offline').onclick=()=>{mode='pass';names=['Hricha'];picks=[];handoff()}
+}
+function connect(host){
+  mode=host?'host':'guest'
+  show('<h2>Connecting<em>…</em></h2>'+back())
+  const unavailable=()=>fail('Couldn’t connect. Check the room code and internet, or play on one phone.')
+  timer=setTimeout(unavailable,20000)
+  const script=document.createElement('script')
+  script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'
+  script.onerror=unavailable
+  script.onload=()=>{
+    if(failed)return
+    if(host)code=Array.from(crypto.getRandomValues(new Uint8Array(5)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[v%32]).join('')
+    const id='hricha-bach-'+code
+    try{peer=host?new Peer(id):new Peer()}catch{return unavailable()}
+    peer.on('error',e=>{
+      if(host&&e.type==='webrtc')return
+      unavailable()
+    })
+    peer.on('open',()=>{
+      if(failed)return
+      if(host){clearTimeout(timer);sync();return}
+      channel=peer.connect(id,{reliable:true})
+      channel.on('open',()=>channel.send({name:player}))
+      channel.on('data',msg=>{
+        if(failed||finished)return
+        clearTimeout(timer)
+        if(msg.error)return fail(msg.error)
+        names=msg.names
+        if(msg.picks)return results(names,msg.picks)
+        if(!msg.started)return lobby()
+        if(!started){started=true;play(player)}
+        else if(msg.ready.includes(player))waiting(msg.ready)
+      })
+      channel.on('close',()=>fail('The host disconnected. Rejoin if the room is still open.'))
+      channel.on('error',unavailable)
+    })
+    peer.on('connection',c=>host?accept(c):c.close())
+  }
+  document.head.append(script)
+}
+function accept(c){
+  let name
+  c.on('data',m=>{
+    if(failed||finished||!m)return
+    if(!name){
+      const n=typeof m.name==='string'?m.name.trim():''
+      if(started)return c.send({error:'This game has already started.'})
+      if(!n||n.length>18||taken(n))return c.send({error:'Try a different nickname.'})
+      name=n
+      guests.set(name,c)
+      names.push(name)
+    }else{
+      const i=names.indexOf(name)
+      if(!started||i<1||picks[i]||!Array.isArray(m.answers)||m.answers.length!==total||!m.answers.every(v=>v===0||v===1))return
+      picks[i]=m.answers
+    }
+    sync()
+  })
+  function lost(){
+    if(!name||failed||finished||!guests.delete(name))return
+    if(started){
+      if(!picks[names.indexOf(name)])fail(name+' disconnected. Start a fresh room or pass one phone.')
+    }else{names=names.filter(n=>n!==name);sync()}
+  }
+  c.on('close',lost)
+  c.on('error',lost)
+}
+function sync(){
+  const ready=names.filter((n,i)=>picks[i])
+  const done=started&&ready.length===names.length
+  for(const c of guests.values())if(c.open)c.send({names,started,ready,...(done?{picks}:{})})
+  if(done)return results(names,picks)
+  if(!started)lobby()
+  else if(picks[0])waiting(ready)
+}
+function lobby(){
+  show(`<small>Room code</small><h2 style="letter-spacing:.06em">${safe(code)}</h2>
+  ${names.map((n,i)=>'<div class="row">'+safe(n)+'<b>'+(i?'♥':'Bride')+'</b></div>').join('')}
+  <p>${names.length===1?"Waiting for a friend":names.length+" players here"} · Keep this tab open</p>
+  ${mode==='host'?btn('start','Start playing'):'<p>Waiting for Hricha to start</p>'}${back()}`)
+  if($('start')){
+    $('start').disabled=names.length<2
+    $('start').onclick=()=>{started=true;sync();play('Hricha')}
+  }
+}
+function waiting(ready){
+  show('<small>'+safe(player)+'</small><h2>'+(ready?'Locked <em>in.</em>':'Sending<em>…</em>')+'</h2><p>'+(ready?ready.length+' of '+names.length+' finished. Keep this tab open.':'Keep this tab open.')+'</p>')
+}
+home()
+</script>
+</html>

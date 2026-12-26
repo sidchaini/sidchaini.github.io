@@ -2,49 +2,77 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fff8eb">
+<meta name="theme-color" content="#f8f2ff">
 <title>What would Hricha like?</title>
 <style>
-:root{--wine:#64162c;--red:#bd233e;--paper:#fff8eb;--pink:#ffbacc}
+:root{
+  --paper:#f8f2ff;
+  --ink:#503476;
+  --violet:#8660be;
+  --lilac:#e6d4ff;
+  --pink:#ffafd9;
+  --candy:#e849a0;
+  --accent:#b52c84;
+  --track:#eadcf8;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--wine);font:16px/1.45 "Avenir Next",Arial,sans-serif}
-body:before,body:after{content:"";position:fixed;top:0;bottom:0;width:clamp(12px,3vw,42px);background:radial-gradient(ellipse 100% 50% at left center,var(--pink) 98%,transparent 100%) left top/100% 54px repeat-y;pointer-events:none}
-body:before{left:0}body:after{right:0;transform:scaleX(-1)}
+body{position:relative;margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Avenir Next",Arial,sans-serif}
+body:before,body:after{
+  content:"";position:absolute;top:0;bottom:0;pointer-events:none;
+  --pearl:clamp(12px,3.8vw,25px);
+  width:var(--pearl);
+  background-image:
+    radial-gradient(circle at 34% 28%,white 0 8%,#ffffff80 11%,transparent 22%),
+    radial-gradient(ellipse at 64% 70%,#fff9ffcf 0 3%,transparent 23%),
+    radial-gradient(circle closest-side at center,transparent 76%,#e2c6eb80 86%,#af8ac2a6 92%,transparent 100%),
+    radial-gradient(circle closest-side at center,#fffaff 8%,#fff5f9 27%,#ffe2f2 52%,#cbb9e8 78%,#f9e5ff 90%,transparent 99%),
+    linear-gradient(90deg,transparent 45%,#d9bfdf 48% 52%,transparent 55%);
+  background-size:100% calc(var(--pearl) + 1px);
+  background-repeat:repeat-y;
+  filter:drop-shadow(0 1px 1px #65408535);
+}
+body:before{left:clamp(3px,1vw,14px)}
+body:after{right:clamp(3px,1vw,14px)}
 header{display:flex;align-items:center;justify-content:space-between;position:absolute;inset:24px 7% auto}
 button,input{font:inherit;color:inherit;border:0;background:none}
+button,summary{-webkit-tap-highlight-color:#e849a027}
 button{cursor:pointer;touch-action:manipulation;font-weight:600}
 button:disabled{opacity:.45;cursor:default}
-button:focus-visible,input:focus-visible{outline:3px solid #d85778;outline-offset:4px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
 .small,small{font:bold 11px/1.4 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
-#brand{padding:0;display:flex;align-items:center;gap:9px}
-#brand span{font:24px Georgia;color:var(--red);transform:rotate(-12deg)}
+#brand{padding:0;display:flex;align-items:center;gap:9px;font-size:clamp(10px,3.25vw,11px);white-space:nowrap}
+#brand span{font:24px Georgia;color:var(--candy);transform:rotate(-12deg)}
 #help{border:1.4px solid;border-radius:50%;width:32px;height:32px;font:italic bold 20px Georgia}
 main{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:84px 8% 48px;text-align:center;overflow:hidden}
 section{width:min(100%,430px);min-width:0;animation:appear .28s ease}
 @keyframes appear{from{opacity:0;transform:translateY(6px)}}
-#toast{display:block;margin:0 auto 10px;height:clamp(120px,24svh,225px);max-width:100%;color:var(--red)}
+#toast{display:block;margin:0 auto 10px;height:clamp(120px,24svh,225px);max-width:100%;color:var(--violet)}
 h1,h2,h3{font:normal clamp(44px,11vw,68px)/.98 Georgia,"Times New Roman",serif;letter-spacing:-.055em;margin:0 0 28px;text-wrap:balance;overflow-wrap:anywhere}
 h1{font-size:clamp(42px,12.8vw,76px);margin-bottom:clamp(30px,5svh,54px)}
-em{color:var(--red);font-weight:400}
+em{color:var(--accent);font-weight:400}
 h1 em{position:relative}
+.glints{position:absolute;width:.51em;height:.66em;pointer-events:none}
+.glints:first-child{right:100%;top:.02em}
+.glints:last-child{left:98%;top:.76em}
 h1 em:after{content:"";position:absolute;left:0;right:-3%;bottom:-.11em;height:.14em;border-top:3px solid;border-radius:50%;transform:rotate(-4deg)}
 h3{font-size:36px;margin:12px 0}
 p{margin:16px auto 24px;max-width:32ch}
-.btn,input{display:block;width:min(310px,100%);margin:12px auto;border-radius:40px;border:1.5px solid var(--wine);padding:15px;text-align:center}
-.btn{background:var(--wine);color:var(--paper);transition:transform .15s}
-.alt{color:var(--wine);background:transparent}
+.btn,input{display:block;width:min(310px,100%);margin:12px auto;border-radius:40px;border:1.5px solid var(--ink);padding:15px;text-align:center}
+.btn{background:var(--pink);color:var(--ink);transition:transform .15s}
+.alt{background:transparent}
 .btn:active{transform:scale(.97)}
 .link{font-size:14px;padding:10px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-small{display:block;color:var(--red);margin-bottom:20px}
-input{border-radius:12px;background:#fffdf7}
+small{display:block;color:var(--accent);margin-bottom:20px}
+input{border-radius:12px;background:#fff}
+input::placeholder{color:#77638d;opacity:1}
 #code{text-transform:uppercase;letter-spacing:.16em}
-.row{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:14px 0;border-bottom:1px solid #64162c36;gap:12px;overflow-wrap:anywhere}
+.row{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:14px 0;border-bottom:1px solid #50347636;gap:12px;overflow-wrap:anywhere}
 .row:last-of-type{margin-bottom:25px}
-.row b{flex-shrink:0;color:var(--red)}
+.row b{flex-shrink:0;color:var(--accent)}
 dialog{width:min(88%,390px);text-align:center;border:1px solid;border-radius:18px;padding:32px 24px 16px;color:inherit;background:var(--paper)}
-dialog::backdrop{background:#38051b80}
-#card{background:#ffccda;border:1.5px solid;border-radius:22px;position:relative;box-shadow:0 5px var(--wine);padding:45px 10px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(270px,44svh,410px);transform-origin:50% 90%}
-#card:before,#card:after{content:"♥";color:var(--red);position:absolute;font-size:26px;top:12px;left:19px}
+dialog::backdrop{background:#36234f80}
+#card{background:var(--lilac);border:1.5px solid;border-radius:22px;position:relative;box-shadow:0 5px var(--ink);padding:45px 10px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(270px,44svh,410px);transform-origin:50% 90%}
+#card:before,#card:after{content:"♥";color:var(--accent);position:absolute;font-size:26px;top:12px;left:19px}
 #card:after{inset:auto 19px 12px auto;transform:rotate(180deg)}
 #card h3{font-size:clamp(34px,8vw,48px);margin:0 0 30px;font-style:italic}
 .choices{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;gap:4px}
@@ -52,37 +80,216 @@ dialog::backdrop{background:#38051b80}
 .choices span{display:block;font:30px Georgia;margin-bottom:12px}
 .choices i{font:italic 18px Georgia}
 .choices .dim{opacity:.32}
-progress{display:block;appearance:none;width:100%;height:4px;margin:0 0 20px;border:0;background:#f3d9d5;accent-color:var(--red)}
-progress::-webkit-progress-bar{background:#f3d9d5}
-progress::-webkit-progress-value{background:var(--red)}
-details{margin:20px 0;text-align:left}
-summary{cursor:pointer;font-weight:bold;text-align:center}
-details p{max-width:none;border-bottom:1px solid #64162c30;padding-bottom:10px;margin:12px auto;overflow-wrap:anywhere}
-@media(max-height:680px){header{top:14px}main{padding:66px 8% 18px}#toast{height:110px}h1{font-size:48px;margin-bottom:28px}.btn{padding:12px}}
+progress{display:block;appearance:none;width:100%;height:4px;margin:0 0 20px;border:0;background:var(--track);accent-color:var(--accent)}
+progress::-webkit-progress-bar{background:var(--track)}
+progress::-webkit-progress-value{background:var(--accent)}
+progress::-moz-progress-bar{background:var(--accent)}
+.bow{display:block;width:clamp(120px,21svh,174px);margin:0 auto 14px}
+.bow~small{margin-bottom:12px;letter-spacing:.14em}
+.bow~h2{margin-bottom:24px}
+.score{gap:8px;font-weight:600;border-color:#d4bce7}
+.score:first-of-type{border-top:1px solid #d4bce7}
+.score span{flex:1;min-width:0}
+.score b{font:italic 21px Georgia,serif;white-space:nowrap;letter-spacing:-.04em;min-width:2.7em;text-align:right}
+.tally{width:clamp(85px,33vw,153px);flex-shrink:0}
+details{margin:28px 0 24px;scroll-margin-top:20px;background:#fff9fd;border:1.5px solid var(--violet);box-shadow:0 4px var(--lilac);border-radius:17px;text-align:left}
+summary{display:flex;align-items:center;justify-content:center;gap:14px;list-style:none;cursor:pointer;padding:18px 8px;letter-spacing:-.04em;font:clamp(22px,6.6vw,30px)/1.12 Georgia,serif;background:#ffe1f2;border-radius:16px}
+summary:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:.32em;height:.32em;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.08em) rotate(45deg)}
+details[open] summary{border-radius:16px 16px 0 0;border-bottom:1px solid #dfbde7}
+details[open] summary:after{transform:translateY(.1em) rotate(225deg)}
+.picks{list-style:none;padding:0;margin:0 clamp(12px,4vw,22px)}
+.picks li{display:grid;grid-template-columns:clamp(42px,12vw,55px) 1fr;gap:clamp(12px,4vw,22px);align-items:center;padding:18px 0}
+.picks li+li{border-top:1px dashed #d5b7e3}
+.picks svg{width:100%;color:var(--violet)}
+.picks p{max-width:none;margin:0;font-size:14px;overflow-wrap:anywhere}
+.picks small{letter-spacing:.12em;font-size:10px;margin:0}
+.picks b{display:block;font:italic clamp(23px,6.4vw,29px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:4px 0 6px;text-wrap:pretty}
+@media(max-height:680px){header{top:14px}main{padding:66px 8% 18px}#toast{height:clamp(110px,23svh,155px)}h1{font-size:48px;margin-bottom:28px}.btn{padding:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<header><button class="small" id="brand"><span>♥</span> Hricha’s bach</button><button id="help" aria-label="How to play">?</button></header>
+<header><button class="small" id="brand"><span>♥</span> Hricha’s bachelorette</button><button id="help" aria-label="How to play">?</button></header>
 <main id="app"></main>
 <dialog id="rules"><h3>How to play</h3><p>Hello from Chaini!!! I am not here, but I am HERE!!!</p><p>Instructions to play: Hricha joins as Hricha, others join w/ nicknames, all answers are matched to Hricha's (:<br>All the best and have fun!!!! Created by Chaini & Somi.</p><form method="dialog"><button class="btn">Got it</button></form></dialog>
 <template id="art">
-<svg id="toast" viewBox="0 0 300 200" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<svg id="toast" viewBox="0 0 300 215" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
 <defs>
-<g id="coupe">
-<path d="M-51 0Q-42 41 0 43Q40 42 51 0" fill="#fff8eb"/>
-<path d="M-44 15Q-15 9 4 15T44 15Q34 41 0 42Q-30 41-44 15Z" fill="#ff97b2" stroke="none"/>
-<ellipse rx="51" ry="7"/>
-<path d="M-51 0Q-42 41 0 43Q40 42 51 0M-3 44Q2 108-6 115L-26 121Q-28 128 0 127T26 121L6 115Q0 110 3 44M-22 121Q0 124 22 121M-37 12Q-32 24-23 29"/>
-<circle cx="21" cy="16" r="8" fill="#c32843"/><path d="M21 15Q18-10 29-24"/>
-<path d="M0 58C-54 19-43 84 0 58C49 17 49 82 0 58M-2 59Q-22 66-18 86T-34 109M3 59C30 73 3 91 28 98M-25 55L0 58L24 52"/>
-<circle cy="58" r="4" fill="#ffbacc"/>
-</g>
-<path id="star" d="M0-14Q1-1 9 0Q1 1 0 14Q-1 1-9 0Q-1-1 0-14" fill="currentColor" stroke-width="1"/>
+  <path id="star" d="M0-14Q1-1 9 0Q1 1 0 14Q-1 1-9 0Q-1-1 0-14" fill="currentColor" stroke="currentColor" stroke-width="1.2"/>
+  <linearGradient id="rose" x2="0" y2="1">
+    <stop stop-color="#ffc7e1"/>
+    <stop offset="1" stop-color="#ff8bc8"/>
+  </linearGradient>
+  <g id="flute">
+    <path d="M-3 94Q-1 134-5 151Q-6 156-28 161C-42 169 41 169 28 161Q6 156 5 151Q1 134 3 94" fill="#fff"/>
+    <path d="M-24 161Q-3 164 23 161" stroke-width="1.6"/>
+    <path d="M-28 0C-29 55-25 94 0 96C25 94 29 55 28 0" fill="#fffcff"/>
+    <path d="M-25 39Q-3 32 25 19C24 58 19 92 0 93Q-20 92-25 39Z" stroke="none" fill="url(#rose)"/>
+    <path d="M-25 39Q-3 32 25 19" stroke="var(--candy)" stroke-width="1.6"/>
+    <ellipse rx="28" ry="5"/>
+    <path d="M-21 12L-20 30M-19 45Q-18 62-13 72" stroke-width="2" opacity=".65"/>
+    <g fill="#fff" stroke="none">
+      <circle cx="-7" cy="47" r="2.5"/><circle cx="13" cy="35" r="2"/>
+      <circle cx="6" cy="54" r="3"/><circle cx="-4" cy="64" r="1.8"/>
+      <circle cx="3" cy="72" r="2.2"/><circle cx="-1" cy="84" r="1.4"/>
+      <path d="M19 39Q18 57 12 69" fill="none" stroke="#fff" stroke-width="3"/>
+    </g>
+    <g stroke-width="1.7">
+      <circle cx="-4" cy="23" r="3" stroke="var(--pink)"/>
+      <circle cx="8" cy="14" r="1.5" fill="var(--pink)" stroke="none"/>
+      <circle cx="1" cy="40" r="3.4" stroke="#fff"/>
+      <circle cx="-9" cy="56" r="2.5" stroke="#fff"/>
+    </g>
+    <g transform="translate(0 109) rotate(-8)" stroke-width="2.3">
+      <path d="M-1 1C-25 8-6 38-38 41M2 0C25 10 2 28 32 37"/>
+      <path d="M0 0C-48-45-50 23 0 0C42-44 48 18 0 0Z" fill="var(--pink)"/>
+      <path d="M-23-6L-3 0M4 0L21-8" stroke-width="1.5"/>
+      <circle r="4.6" fill="#fff"/>
+    </g>
+  </g>
 </defs>
-<use href="#coupe" transform="translate(98 47) rotate(21)"/>
-<use href="#coupe" transform="translate(202 47) rotate(-21) scale(-1 1)"/>
-<path d="M149 43C137 29 126 24 133 15Q141 7 149 22Q158 4 166 15C173 24 157 34 149 43" fill="currentColor"/>
-<path d="M145 87l-6 12m13-12 5 10m-30-52-9-6m54 5 8-8"/>
-<use href="#star" x="25" y="95"/><use href="#star" x="274" y="75"/><use href="#star" x="145" y="150"/><use href="#star" transform="translate(168 136) scale(.48)"/>
+<use href="#flute" transform="translate(124 38) rotate(22)"/>
+<use href="#flute" transform="translate(176 38) rotate(-22) scale(-1 1)"/>
+<path d="M150 33C141 24 131 19 137 11Q144 5 150 15Q157 4 164 12C170 20 158 27 150 33Z" fill="var(--candy)" stroke="var(--candy)"/>
+<path d="M126 24l-9-8m57 8 9-8m-35 54-4 9m8-9 4 9"/>
+<use href="#star" transform="translate(55 55) scale(.86)"/>
+<use href="#star" transform="translate(36 78) scale(.45)" color="var(--candy)"/>
+<use href="#star" transform="translate(250 78) scale(1.05)"/>
+<use href="#star" transform="translate(235 48) scale(.42)" color="var(--candy)"/>
+<use href="#star" transform="translate(144 166) scale(.8)"/>
+<use href="#star" transform="translate(161 151) scale(.38)" color="var(--candy)"/>
+</svg>
+<h1>What would<br><em>Hricha<svg class="glints" viewBox="0 0 48 62" aria-hidden="true">
+  <use href="#star" transform="translate(28 24) scale(1.35)" color="var(--candy)"/>
+  <use href="#star" transform="translate(11 44) scale(.65)" color="var(--violet)"/>
+  <circle cx="36" cy="51" r="2.4" fill="var(--violet)"/>
+</svg><svg class="glints" viewBox="0 0 48 62" aria-hidden="true">
+  <use href="#star" transform="translate(20 24) scale(1.08)" color="var(--violet)"/>
+  <use href="#star" transform="translate(37 36) scale(.6)" color="var(--candy)"/>
+</svg></em> like?</h1>
+</template>
+<template id="prize">
+<svg class="bow" viewBox="0 0 200 104" fill="none" stroke="var(--violet)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" aria-hidden="true">
+  <defs>
+    <radialGradient id="pearl" cx=".32" cy=".26" r=".8">
+      <stop stop-color="#fff"/><stop offset=".5" stop-color="#fff3fc"/><stop offset=".84" stop-color="#dec6f0"/><stop offset="1" stop-color="#fff"/>
+    </radialGradient>
+    <path id="ribbon" d="M100 39C69 38 86 82 31 72L39 81L31 88C82 99 82 51 100 45" fill="var(--pink)"/>
+    <path id="heart" d="M7 13C4 10 1 8 1 4.8C1 .7 5 .1 7 3.6C9 .1 13 .7 13 4.8Q13 8 7 13Z" stroke-width="1.25"/>
+    <g id="flash" fill="currentColor" stroke="none">
+      <path d="M0-12Q1-1 8 0Q1 1 0 12Q-1 1-8 0Q-1-1 0-12"/>
+    </g>
+  </defs>
+  <use href="#ribbon"/><use href="#ribbon" transform="translate(200 0) scale(-1 1)"/>
+  <path d="M99 39C75 4 40-6 42 38C43 64 79 49 99 39ZM101 39C135-5 162 6 157 40C155 58 124 51 101 39Z" fill="var(--pink)"/>
+  <path d="M47 46Q49 29 96 39Q57 58 47 46ZM104 39Q143 26 154 44Q143 57 104 39Z" fill="#ec82bc" stroke-width="1.8"/>
+  <path d="M96 38L71 26M104 38L128 25M47 33Q48 21 56 20M143 18Q151 21 150 29M47 79C64 83 70 73 77 65M155 79Q138 82 127 69" stroke-width="2" stroke="#fff7fc"/>
+  <circle cx="100" cy="40" r="10" fill="url(#pearl)"/>
+  <use href="#flash" color="var(--candy)" transform="translate(19 36)"/>
+  <use href="#flash" color="var(--violet)" transform="translate(29 17) scale(.52)"/>
+  <use href="#flash" color="var(--violet)" transform="translate(181 43)"/>
+  <use href="#flash" color="var(--candy)" transform="translate(169 62) scale(.5)"/>
+</svg>
+<!-- Small illustrations for Hricha's answer sheet. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <g id="chaat">
+    <circle cx="29" cy="22" r="12" fill="var(--pink)"/>
+    <ellipse cx="29" cy="15" rx="5" ry="2.5" fill="white"/>
+    <circle cx="16" cy="32" r="11" fill="#ffe2ef"/>
+    <circle cx="42" cy="32" r="11" fill="#ffe2ef"/>
+    <ellipse cx="16" cy="26" rx="5" ry="2.5" fill="var(--pink)"/>
+    <ellipse cx="42" cy="26" rx="5" ry="2.5" fill="var(--pink)"/>
+    <path d="M3 36Q5 50 29 50T55 36ZM13 42H32" fill="var(--lilac)"/>
+  </g>
+  <g id="chocolate" transform="rotate(26 29 29)">
+    <rect x="15" y="5" width="28" height="47" rx="2" fill="var(--lilac)"/>
+    <path d="M29 6V34M16 18H42M20 14V10H24M34 14V10H37M20 26V22H24" fill="none"/>
+    <path d="M13 27L24 29L35 22L45 24V53H13Z" fill="var(--pink)"/>
+    <path d="M13 27L28 38L35 22L24 29Z" fill="#fff"/>
+    <path d="M14 48H44"/>
+  </g>
+  <g id="italy">
+    <path d="M15 37C7 30 12 15 17 14C23 11 25 17 29 11C41-1 56 16 46 23L31 39Z" fill="var(--lilac)"/>
+    <path d="M13 27Q16 14 28 17T45 16M20 33Q21 19 33 22T48 16M25 34Q28 24 41 26" fill="none"/>
+    <circle cx="41" cy="31" r="8" fill="var(--pink)"/>
+    <path d="M41 23L37 20M41 23L46 20M41 23L40 18"/>
+    <path d="M3 32H55Q51 48 29 48T3 32ZM18 51H40" fill="#ffe1f0"/>
+    <path d="M10 37H30"/>
+  </g>
+  <g id="travel" transform="rotate(-10 29 29)">
+    <path d="M21 16V10Q21 7 24 7H34Q37 7 37 10V16"/>
+    <rect x="4" y="16" width="50" height="32" rx="5" fill="var(--pink)"/>
+    <path d="M13 17H18V47H13ZM40 17H45V47H40Z" fill="var(--lilac)"/>
+    <use href="#heart" x="22" y="25" fill="#fff"/>
+    <path d="M13 50V52M45 50V52"/>
+  </g>
+  <g id="pizza">
+    <path d="M10 14Q33 4 51 25L15 53Z" fill="#ffe2ef"/>
+    <path d="M8 18C0 13 6 8 11 7Q36 0 53 21Q56 28 47 28Q32 10 8 18Z" fill="var(--pink)"/>
+    <circle cx="20" cy="25" r="4" fill="var(--pink)"/>
+    <circle cx="33" cy="29" r="4" fill="var(--pink)"/>
+    <path d="M20 38L22 35M32 21l-2-1"/>
+  </g>
+  <g id="sleep">
+    <path d="M33 6C6 7-2 41 26 50Q46 55 53 34C29 40 22 17 33 6Z" fill="var(--lilac)"/>
+    <path d="M15 30Q18 34 21 30"/>
+    <use href="#flash" transform="translate(43 14) scale(.85)" color="var(--candy)"/>
+    <use href="#flash" transform="translate(36 24) scale(.42)" color="var(--violet)"/>
+  </g>
+  <g id="beach">
+    <circle cx="42" cy="15" r="8" fill="#ffe4f2"/>
+    <path d="M8 47Q28 35 50 47ZM4 52H54" fill="var(--pink)"/>
+    <path d="M22 41Q25 32 21 21Q30 29 27 41" fill="var(--lilac)"/>
+    <path d="M21 21Q10 10 3 26Q13 21 21 21Q9 22 12 36Q16 25 21 21Q30 22 37 31Q37 16 21 21Q23 14 31 9Q21 7 18 16Q14 8 6 12Q15 14 21 21" fill="var(--pink)"/>
+  </g>
+  <g id="voice">
+    <rect x="19" y="4" height="31" width="20" rx="10" fill="var(--pink)"/>
+    <path d="M12 23C12 49 46 49 46 23M29 43V53M19 53H39M20 14H25M20 20H25M33 14H38M33 20H38"/>
+    <use href="#flash" transform="translate(49 13) scale(.6)" color="var(--candy)"/>
+  </g>
+  <g id="crush" transform="rotate(9 29 29)">
+    <path d="M24 28Q29 24 34 28M3 28L12 13Q14 10 17 13M55 28L46 13Q44 10 41 13"/>
+    <use href="#heart" transform="translate(1 20) scale(1.83)" fill="var(--pink)"/>
+    <use href="#heart" transform="translate(31 20) scale(1.83)" fill="var(--pink)"/>
+    <path d="M8 31L12 27M38 31L42 27" stroke="white"/>
+    <use href="#flash" transform="translate(27 10) scale(.6)" color="var(--candy)"/>
+  </g>
+  <g id="sunday">
+    <path d="M42 24C60 17 57 39 41 38"/>
+    <path d="M6 21Q7 48 26 48Q45 48 46 21Z" fill="var(--pink)"/>
+    <ellipse cx="26" cy="21" rx="20" ry="4.5" fill="white"/>
+    <path d="M20 11Q25 9 22 5M30 12Q35 9 32 4M6 49Q26 56 48 49Z" fill="none"/>
+    <use href="#heart" transform="translate(20 28) scale(.85)" fill="white"/>
+  </g>
+  <g id="disco">
+    <path d="M29 1V10"/>
+    <circle cx="29" cy="31" r="21" fill="var(--lilac)"/>
+    <ellipse cx="29" cy="31" rx="11" ry="21" fill="#ffe1f0"/>
+    <path d="M29 10V52M8 31Q29 38 50 31M11 21Q29 27 47 21M12 42Q29 48 46 42" stroke-width="1.6" fill="none"/>
+    <use href="#flash" transform="translate(10 14) scale(.84)" color="var(--candy)"/>
+    <use href="#flash" transform="translate(50 44) scale(.64)" color="var(--candy)"/>
+  </g>
+  <g id="views">
+    <circle cx="37" cy="20" r="12" fill="var(--pink)"/>
+    <path d="M4 40L21 13L34 34L41 24L54 40Z" fill="var(--lilac)"/>
+    <path d="M13 26L21 13L29 26L21 23Z" fill="white"/>
+    <path d="M6 46Q12 43 18 46T30 46T42 46T54 46M22 52H37"/>
+  </g>
+  <g id="letter" transform="rotate(-12 29 29)">
+    <rect x="4" y="13" width="50" height="34" rx="3" fill="#ffe9f4"/>
+    <path d="M5 46L24 29H34L53 46M5 14L29 34L53 14Z" fill="var(--pink)"/>
+    <use href="#heart" x="22" y="24" fill="#fff"/>
+  </g>
+  <g id="rings">
+    <circle cx="20" cy="34" r="14" stroke-width="5" stroke="var(--violet)"/>
+    <circle cx="20" cy="34" r="14" stroke-width="2" stroke="var(--pink)"/>
+    <circle cx="38" cy="34" r="14" stroke-width="5" stroke="var(--violet)"/>
+    <circle cx="38" cy="34" r="14" stroke-width="2" stroke="var(--lilac)"/>
+    <path d="M34 18L26 10L30 5H41L45 10L37 18ZM26 10H45M32 10L35 18L39 10" fill="#ffe3f3"/>
+    <use href="#flash" transform="translate(12 10) scale(.68)" color="var(--candy)"/>
+  </g>
+</defs>
 </svg>
 </template>
 <script>
@@ -114,7 +321,7 @@ function reset(){location.reload()}
 $('help').onclick=()=>$('rules').showModal()
 $('brand').onclick=()=>{if(!mode||confirm('Leave this game? Your progress will be lost.'))reset()}
 function home(){
-  show($('art').innerHTML+'<h1>What would<br><em>Hricha</em> like?</h1>'+btn('host','Host as Hricha')+btn('join','Join a room','btn alt')+btn('pass','Pass one phone','link'))
+  show($('art').innerHTML+btn('host','Host as Hricha')+btn('join','Join a room','btn alt')+btn('pass','Pass one phone','link'))
   $('host').onclick=()=>connect(true)
   $('join').onclick=()=>entry(true)
   $('pass').onclick=()=>{mode='pass';handoff()}
@@ -200,12 +407,34 @@ function results(group,data){
   finished=true
   const scores=group.slice(1).map((name,i)=>({name,score:data[i+1].filter((v,j)=>v===data[0][j]).length})).sort((a,b)=>b.score-a.score)
   const winners=scores.filter(s=>s.score===scores[0].score)
-  show(`<small>${scores.length===1?'How well do you know Hricha?':'Who knows Hricha best?'}</small><h2><em>${winners.length>1?'It’s a tie!':safe(winners[0].name)+'!'}</em></h2>
-  ${scores.map(s=>`<div class="row"><span>${safe(s.name)}</span><b>${s.score} / ${total}</b></div>`).join('')}
-  <details><summary>What did Hricha pick?</summary>${questions.map(([topic,l,r],i)=>{
+  const motifs={
+    'Chaat break':'chaat','One last square':'chocolate','Italian night':'italy',
+    'Window seat':'travel','Celebrity crush':'crush','A free Sunday':'sunday',
+    'On the dance floor':'disco','Honeymoon views':'views','A love note':'letter','After the wedding':'rings',
+    'Margherita':'pizza','Sleep in':'sleep','Sunny beaches':'beach','Midnight voice note':'voice'
+  }
+  const tally=score=>`<svg class="tally" viewBox="0 0 ${total*17} 15" aria-hidden="true">
+    ${questions.map((_,i)=>`<use href="#heart" x="${i*17+1}" fill="${i<score?'var(--candy)':'none'}" stroke="${i<score?'var(--candy)':'#b193d4'}"/>`).join('')}
+  </svg>`
+  show(`${$('prize').innerHTML}
+  <small>${scores.length===1?'How well do you know Hricha?':'Who knows Hricha best?'}</small><h2><em>${winners.length>1?'It’s a tie!':safe(winners[0].name)+'!'}</em></h2>
+  ${scores.map(s=>`<div class="row score"><span>${safe(s.name)}</span>${tally(s.score)}<b>${s.score} / ${total}</b></div>`).join('')}
+  <details><summary><span>What did <em>Hricha</em> pick?</span></summary>
+  <ol class="picks">${questions.map(([topic,l,r],i)=>{
     const matches=group.slice(1).filter((_,j)=>data[j+1][i]===data[0][i])
-    return '<p>'+safe(topic)+' · <b>'+safe([l,r][data[0][i]])+'</b><br>Matched by '+(matches.map(safe).join(', ')||'nobody')+'</p>'
-  }).join('')}</details>${btn('again','Play again')}`)
+    const pick=[l,r][data[0][i]]
+    const motif=motifs[pick]||motifs[topic]
+    return `<li>
+      <svg viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        ${motif?`<use href="#${motif}"/>`:'<use href="#flash" transform="translate(29 29) scale(1.7)"/>'}
+      </svg>
+      <p><small>${safe(topic)}</small><b>${safe(pick)}</b>Matched by ${matches.map(safe).join(', ')||'nobody'}</p>
+    </li>`
+  }).join('')}</ol></details>${btn('again','Play again')}`)
+  const sheet=app.querySelector('details')
+  sheet.ontoggle=()=>{
+    if(sheet.open)sheet.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+  }
   $('again').onclick=reset
 }
 // Live play. Only the host collects picks. Guests see scores after everyone locks in.

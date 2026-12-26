@@ -381,6 +381,20 @@ details[open] summary:after{transform:translateY(.1em) rotate(225deg)}
     <path d="M5 46L24 29H34L53 46M5 14L29 34L53 14Z" fill="var(--pink)"/>
     <use href="#heart" x="22" y="24" fill="#fff"/>
   </g>
+  <g id="mystery">
+    <path d="M33 39L39 33L53 47Q56 51 50 54Q48 55 46 52Z" fill="var(--pink)"/>
+    <circle cx="23" cy="23" r="18" fill="var(--lilac)"/>
+    <circle cx="23" cy="23" r="14" fill="white"/>
+    <use href="#heart" x="16" y="16" fill="var(--pink)"/>
+    <use href="#flash" transform="translate(46 10) scale(.6)" color="var(--candy)"/>
+  </g>
+  <g id="ghost">
+    <path d="M9 49V26C9 0 48 0 48 26V49Q44 42 38 49Q34 55 29 49Q24 42 19 49Q14 55 9 49Z" fill="white"/>
+    <path d="M21 23V27M35 23V27" stroke-width="4"/>
+    <ellipse cx="28" cy="34" rx="3" ry="4" fill="var(--lilac)"/>
+    <path d="M15 32H19M37 32H41" stroke="var(--pink)" stroke-width="4"/>
+    <use href="#flash" transform="translate(46 10) scale(.6)" color="var(--candy)"/>
+  </g>
   <g id="rings">
     <circle cx="20" cy="34" r="14" stroke-width="5" stroke="var(--violet)"/>
     <circle cx="20" cy="34" r="14" stroke-width="2" stroke="var(--pink)"/>
@@ -421,11 +435,12 @@ const rounds = [
   {
     title:'That’s So Hricha', art:'disco',
     questions:[
-      ['Celebrity crush','The one in yellow','The shorter one'],
+      ['Celebrity crush','Jacob Elordi','Timothée Chalamet'],
       ['A free Sunday','Sleep in','Brunch out'],
+      ['Hricha’s cheap thrills','True crime','Horror'],
       ['On the dance floor','Bollywood hits','2000s pop'],
       ['A love note','Handwritten letter','Midnight voice note'],
-      ['After the wedding','Straight to bed','One more dance']
+      ['After the wedding','Straight to bed','Let the parties begin!']
     ]
   }
 ]
@@ -569,6 +584,7 @@ function roundResults(data){
     'Chaat break':'chaat','One last square':'chocolate','Italian night':'italy',
     'Scenic train ride':'train','Highway drive':'roadtrip','Celebrity crush':'crush','A free Sunday':'sunday',
     'On the dance floor':'disco','Honeymoon views':'views','A love note':'letter','After the wedding':'rings',
+    'True crime':'mystery','Horror':'ghost',
     'Pizza Margherita':'pizza','Sleep in':'sleep','Sunny beaches':'beach','Midnight voice note':'voice',
     'Beach baby':'beach','Mountain girl':'views','Hot cocoa':'cocoa','Hot chocolate':'cocoa',
     'Hricha’s perfect chai contains…':'chai','Food':'food','Dessert':'dessert',
@@ -577,7 +593,7 @@ function roundResults(data){
     'Springtime in Japan with cherry blossoms':'sakura','Summertime in Italy with gelato':'gelato',
     'Let’s take it easy and chill by the water.':'beach','Let’s go! We need to see everything!':'camera'
   }
-  const heartX=i=>i*17+(count>9?Math.floor(i/6)*7:0)
+  const heartX=i=>i*17+(count>9?Math.floor(i/Math.ceil(count/3))*7:0)
   const tally=score=>`<svg class="tally" viewBox="0 0 ${heartX(count-1)+17} 15" style="max-width:${count*18}px" aria-hidden="true">
     ${Array.from({length:count},(_,i)=>`<use href="#heart" x="${heartX(i)+1}" fill="${i<score?'var(--candy)':'none'}" stroke="${i<score?'var(--candy)':'#b193d4'}"/>`).join('')}
   </svg>`

@@ -74,14 +74,18 @@ dialog::backdrop{background:#36234f80}
 #card:before,#card:after{content:"♥";color:var(--accent);position:absolute;font-size:26px;top:12px;left:19px}
 #card:after{inset:auto 19px 12px auto;transform:rotate(180deg)}
 #card h3{font-size:clamp(34px,8vw,48px);margin:0 0 30px;font-style:italic}
+#card .wink{font:30px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;margin:-29px 0 12px}
+.choices em,.picks em{color:#8e2877}
+.picks small em{font-weight:inherit}
+.keep,.choices em,.picks b em{display:inline-block;max-width:100%}
 .choices{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;gap:4px}
 .choices button{font:normal clamp(21px,5.6vw,31px)/1.1 Georgia;letter-spacing:-.03em;padding:12px 0;overflow-wrap:anywhere;text-wrap:balance}
-.choices span{display:block;font:30px Georgia;margin-bottom:12px}
+.choices button>span:first-child{display:block;font:30px Georgia;margin-bottom:12px}
 .choices>i{font:italic 18px Georgia}
 #card.long-prompt h3{font-size:clamp(27px,7.6vw,37px);line-height:1.04;margin-bottom:16px}
 #card.long-picks .choices button{font-size:clamp(18px,5vw,24px);line-height:1.16}
-#card.long-picks .choices{align-items:start}
-#card.long-picks .choices>i{margin-top:12px;line-height:34px}
+#card.long-picks .choices,.wink~.choices{align-items:start}
+#card.long-picks .choices>i,.wink~.choices>i{margin-top:12px;line-height:34px}
 .choices .dim{opacity:.32}
 progress{display:block;appearance:none;width:100%;height:4px;margin:0 0 20px;border:0;background:var(--track);accent-color:var(--accent)}
 progress::-webkit-progress-bar{background:var(--track)}
@@ -119,6 +123,10 @@ details[open] summary:after{transform:translateY(.1em) rotate(225deg)}
 @media(max-height:640px){
   #card.long-picks{padding-block:37px}
   #card.long-picks h3{margin-bottom:10px}
+  #card .wink{font-size:26px;margin-bottom:6px}
+  #card .wink~h3{font-size:clamp(24px,7vw,30px);margin-bottom:8px}
+  .wink~.choices button>span:first-child{margin-bottom:5px}
+  .wink~.choices button{padding-bottom:6px}
   #card+p{margin:12px auto}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -417,6 +425,70 @@ details[open] summary:after{transform:translateY(.1em) rotate(225deg)}
     <path d="M15 32H19M37 32H41" stroke="var(--pink)" stroke-width="4"/>
     <use href="#flash" transform="translate(46 10) scale(.6)" color="var(--candy)"/>
   </g>
+  <g id="chilli">
+    <path d="M4 46C14 54 33 52 44 38C55 23 45 12 35 13C22 14 29 41 5 43Q1 44 4 46Z" fill="var(--pink)"/>
+    <path d="M5 45Q33 49 44 27C42 41 23 56 5 45Z" stroke="none" fill="#f47abe"/>
+    <path d="M33 21C30 25 31 31 25 36" stroke="#fff" stroke-width="3"/>
+    <path d="M27 19Q29 12 38 12Q38 6 46 3Q51 3 49 7Q43 8 42 14Q51 18 47 27L41 21L37 24L36 18Z" fill="var(--lilac)"/>
+    <path d="M36 32Q33 37 28 40" stroke-width="1.3" stroke="var(--accent)"/>
+    <use href="#heart" transform="translate(10 12) rotate(-20 7 7) scale(.9)" fill="var(--pink)"/>
+    <use href="#flash" transform="translate(48 44) scale(.67)" color="var(--candy)"/>
+  </g>
+  <g id="kiss" transform="rotate(-13 29 29)">
+    <path d="M3 29Q11 28 20 18Q25 13 29 19Q35 13 40 19L55 29C42 51 17 51 3 29Z" fill="var(--pink)"/>
+    <path d="M4 29C19 31 17 24 29 28C38 25 43 31 54 29Q30 40 4 29Z" fill="white"/>
+    <path d="M21 38Q25 40 30 40" stroke="white"/>
+    <use href="#flash" transform="translate(47 12) scale(.58)" color="var(--candy)"/>
+  </g>
+  <g id="jewel" transform="rotate(9 29 29)">
+    <path d="M4 22L15 10H43L54 22L29 51Z" fill="var(--pink)"/>
+    <path d="M18 22L29 10L40 22L29 51Z" fill="white"/>
+    <path d="M4 22H54M15 10L18 22M43 10L40 22"/>
+    <use href="#flash" color="var(--candy)" transform="translate(12 41) scale(.7)"/>
+  </g>
+  <g id="suite" transform="rotate(16 29 29)">
+    <path d="M16 51V16A13 13 0 1 1 42 16H34A5 5 0 1 0 29 21H42V51Q42 54 39 54H19Q16 54 16 51Z" fill="var(--lilac)"/>
+    <use href="#heart" transform="translate(19 27) scale(1.42)" fill="var(--pink)"/>
+    <path d="M23 48H35"/>
+    <use href="#flash" transform="translate(7 24) scale(.64)" color="var(--candy)"/>
+  </g>
+  <g id="book">
+    <path d="M3 15Q19 11 29 18Q39 11 55 15V48Q40 44 29 51Q18 44 3 48Z" fill="var(--pink)"/>
+    <path d="M7 9Q19 7 29 15Q39 7 51 9V42Q39 40 29 47Q19 40 7 42ZM29 15V47" fill="white"/>
+    <path d="M13 18L22 20M13 25L22 27M13 32L22 34"/>
+    <use href="#heart" x="33" y="19" fill="var(--pink)"/>
+  </g>
+  <g id="film">
+    <rect x="4" y="10" width="50" height="38" rx="5" fill="var(--lilac)"/>
+    <rect x="13" y="10" width="32" height="38" fill="#ffe4f2"/>
+    <path d="M4 20H13M4 29H13M4 38H13M45 20H54M45 29H54M45 38H54"/>
+    <path d="M24 20L38 29L24 38Z" fill="var(--pink)"/>
+  </g>
+  <g id="shower">
+    <path d="M7 53V16C7 1 29 0 29 16" stroke-width="4"/>
+    <path d="M14 28Q15 15 29 15T44 28ZM12 28H46" fill="var(--pink)"/>
+    <path d="M18 34L15 40M29 34V40M40 34L43 40M23 44L21 50M36 44L38 50"/>
+    <use href="#flash" transform="translate(47 11) scale(.65)" color="var(--candy)"/>
+  </g>
+  <g id="seven" transform="rotate(-10 29 29)">
+    <rect x="10" y="5" width="38" height="48" rx="5" fill="white"/>
+    <path d="M19 18H39V22Q30 30 29 42H22Q23 31 31 24H19Z" fill="var(--pink)"/>
+    <use href="#heart" transform="translate(13 8) scale(.6)" fill="var(--pink)"/>
+    <use href="#heart" transform="translate(45 50) scale(-.6)" fill="var(--pink)"/>
+  </g>
+  <g id="peach">
+    <path d="M28 17Q27 3 45 5Q43 17 28 17Z" fill="var(--lilac)"/>
+    <path d="M29 18Q26 10 19 8"/>
+    <path d="M29 18C3 3-7 42 29 53C65 43 56 5 29 18Z" fill="var(--pink)"/>
+    <path d="M29 18Q39 26 31 40"/>
+    <path d="M12 29Q12 22 19 21" stroke="white" stroke-width="3"/>
+  </g>
+  <g id="knot" transform="rotate(-12 29 29)">
+    <path d="M29 25C22 30 27 42 9 44L14 47L13 53Q28 50 29 29Q33 48 47 49L44 43L49 40Q37 40 29 25Z" fill="var(--lilac)"/>
+    <path d="M29 24C2-12-8 45 29 26C64 44 57-11 29 24Z" fill="var(--pink)"/>
+    <path d="M11 21L25 25M34 25L47 21" stroke-width="1.6"/>
+    <circle cx="29" cy="25" r="5" fill="white"/>
+  </g>
   <g id="rings">
     <circle cx="20" cy="34" r="14" stroke-width="5" stroke="var(--violet)"/>
     <circle cx="20" cy="34" r="14" stroke-width="2" stroke="var(--pink)"/>
@@ -429,7 +501,7 @@ details[open] summary:after{transform:translateY(.1em) rotate(225deg)}
 </svg>
 <script>
 'use strict'
-// Each round has a title, an illustration, and rows of [prompt, left, right].
+// Each round has a title, an illustration, and rows of [prompt, left, right, optional emoji].
 const rounds = [
   {
     title:'A Bite of Hricha', art:'dessert',
@@ -467,6 +539,20 @@ const rounds = [
       ['A love note','Handwritten letter','Midnight voice note'],
       ['After the wedding','Straight to bed','Let the parties begin!']
     ]
+  },
+  {
+    title:'Hricha After Dark', art:'chilli',
+    questions:[
+      ['Favourite kiss position','Upside-down Spider-Man kiss','Straddling his lap, face-to-face','💋'],
+      ['Sexy-time lingerie','Bold, bejeweled “worship me” energy','Delicate, lacy “unflower me” energy','💎'],
+      ['Honeymoon suite outfit','Layered lingerie on for the slow tease','Always ready to go—get those clothes out of the way','🔥'],
+      ['Getting in the mood','Reading smut/erotica','Watching porn','🫦'],
+      ['Foreplay vibe','Risky, under-the-table dinner foreplay','Steamy shower foreplay','💦'],
+      ['Hricha’s Friends erogenous zone chart (1–7)','Working through 1–2–3 for the slow build','Skipping straight to 7-7-7!','7️⃣'],
+      ['Favourite sex position','Cowgirl (on top)','Doggy style','🍑'],
+      ['In the bedroom','Being tied up','Doing the tying','🎀'],
+      ['Favourite non-hetero porn','Gay (M/M)','2M 1F Threesome','🍆']
+    ]
   }
 ]
 let roundIndex=0, completed=[]
@@ -475,6 +561,9 @@ const lastRound=()=>roundIndex===rounds.length-1
 const fullCount=rounds.reduce((sum,r)=>sum+r.questions.length,0)
 const $=id=>document.getElementById(id), app=$('app')
 const safe=str=>String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const questionText=str=>safe(str)
+  .replace(/Friends|“worship me”|“unflower me”|7-7-7!/g,'<em>$&</em>')
+  .replace(/1–2–3|\(1–7\)|2M 1F|non-hetero|Spider-Man|face-to-face|under-the-table/g,'<span class="keep">$&</span>')
 let mode='', names=['Hricha'], picks=[], answers=[], code='', player='', busy=false
 const btn=(id,title,style='btn')=>`<button id="${id}" class="${style}">${title}</button>`
 const back=()=>btn('back','Back','link')
@@ -494,7 +583,7 @@ function home(){
 }
 function roundIntro(){
   const {title,art,questions}=current()
-  const cut=title.lastIndexOf(' ')
+  const cut=art==='chilli'?title.indexOf(' '):title.lastIndexOf(' ')
   const passing=mode==='pass'
   const label=passing?'I’m Hricha':'Start round '+(roundIndex+1)
   show(`<svg class="round-art" viewBox="0 0 120 78" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">
@@ -539,12 +628,13 @@ function play(name){player=name;answers=[];card()}
 function card(){
   busy=false
   const {title,questions}=current()
-  const i=answers.length,[topic,left,right]=questions[i], total=questions.length
-  const option=text=>safe(text).replace(/^(.*?\.) (Chakri .*)$/, '$1 <i class="aside">$2</i>')
+  const i=answers.length,[topic,left,right,emoji]=questions[i], total=questions.length
+  const option=text=>questionText(text).replace(/^(.*?\.) (Chakri .*)$/, '$1 <i class="aside">$2</i>')
+  const charm=emoji?`<span class="wink" aria-hidden="true">${emoji}</span>`:''
   show(`<small class="question-label">${safe(title)} · ${i+1} / ${total}<br>${player==='Hricha'?'Your pick, Hricha':safe(player)+' · Guess her pick'}</small><progress max="${total}" value="${i+1}"></progress>
-  <div id="card"><h3>${safe(topic)}</h3><div class="choices"><button id="left"><span>←</span>${option(left)}</button><i>or</i><button id="right"><span>→</span>${option(right)}</button></div></div><p>Swipe or tap a side</p>${i?btn('undo','Undo last pick','link'):'<div style="height:40px"></div>'}`)
+  <div id="card">${charm}<h3>${questionText(topic)}</h3><div class="choices"><button id="left"><span>←</span>${option(left)}</button><i>or</i><button id="right"><span>→</span>${option(right)}</button></div></div><p>Swipe or tap a side</p>${i?btn('undo','Undo last pick','link'):'<div style="height:40px"></div>'}`)
   const c=$('card')
-  c.classList.toggle('long-prompt',topic.length>20)
+  c.classList.toggle('long-prompt',!!emoji||topic.length>20)
   c.classList.toggle('long-picks',Math.max(left.length,right.length)>20)
   $('left').onclick=()=>choose(0)
   $('right').onclick=()=>choose(1)
@@ -618,12 +708,28 @@ function roundResults(data){
     'Jamun shot':'jamun','Kairi panha shot':'panha',
     'For her honeymoon, Hricha would rather…':'travel',
     'Springtime in Japan with cherry blossoms':'sakura','Summertime in Italy with gelato':'gelato',
-    'Let’s take it easy and chill by the water.':'beach','Let’s go! We need to see everything!':'camera'
+    'Let’s take it easy and chill by the water.':'beach','Let’s go! We need to see everything!':'camera',
+    'Favourite kiss position':'kiss','Sexy-time lingerie':'jewel','Honeymoon suite outfit':'suite',
+    'Reading smut/erotica':'book','Watching porn':'film',
+    'Risky, under-the-table dinner foreplay':'food','Steamy shower foreplay':'shower',
+    'Hricha’s Friends erogenous zone chart (1–7)':'seven','Favourite sex position':'peach',
+    'In the bedroom':'knot','Favourite non-hetero porn':'film'
   }
-  const heartX=i=>i*17+(count>9?Math.floor(i/Math.ceil(count/3))*7:0)
-  const tally=score=>`<svg class="tally" viewBox="0 0 ${heartX(count-1)+17} 15" style="max-width:${count*18}px" aria-hidden="true">
-    ${Array.from({length:count},(_,i)=>`<use href="#heart" x="${heartX(i)+1}" fill="${i<score?'var(--candy)':'none'}" stroke="${i<score?'var(--candy)':'#b193d4'}"/>`).join('')}
-  </svg>`
+  function tally(score,index){
+    const hearts=final?5:count
+    const filled=score*hearts/count, whole=Math.floor(filled)
+    const fraction=filled-whole, id='partial-'+index
+    return `<svg class="tally" viewBox="0 0 ${hearts*17} 15" style="max-width:${hearts*18}px" aria-hidden="true">
+      ${fraction?`<defs><linearGradient id="${id}">
+        <stop offset="${fraction}" stop-color="var(--candy)"/>
+        <stop offset="${fraction}" stop-color="var(--paper)"/>
+      </linearGradient></defs>`:''}
+      ${Array.from({length:hearts},(_,i)=>{
+        const fill=i<whole?'var(--candy)':i<filled?'url(#'+id+')':'none'
+        return `<use href="#heart" x="${i*17+1}" fill="${fill}" stroke="${i<filled?'var(--candy)':'#b193d4'}"/>`
+      }).join('')}
+    </svg>`
+  }
   function sheetFor(index){
     const {title,questions}=rounds[index],set=completed[index]
     const breakdown=final?`<div class="round-title"><h3>${safe(title)}</h3>
@@ -636,14 +742,14 @@ function roundResults(data){
         <svg viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           ${motif?`<use href="#${motif}"/>`:'<use href="#flash" transform="translate(29 29) scale(1.7)"/>'}
         </svg>
-        <p><small>${safe(topic)}</small><b>${safe(pick)}</b>Matched by ${matches.map(safe).join(', ')||'nobody'}</p>
+        <p><small>${questionText(topic)}</small><b>${questionText(pick)}</b>Matched by ${matches.map(safe).join(', ')||'nobody'}</p>
       </li>`
     }).join('')+'</ol>'
   }
   const action=final?btn('again','Play again'):mode==='guest'?'<p>Waiting for Hricha to start the next round. Keep this tab open.</p>':btn('nextRound','Next round · '+safe(rounds[roundIndex+1].title))
   show(`${$('prize').innerHTML}
   <small>${headline}</small><h2><em>${winners.length>1?'It’s a tie!':safe(winners[0].name)+'!'}</em></h2>
-  ${scores.map(s=>`<div class="row score"><span>${safe(s.name)}</span>${tally(s.score)}<b>${s.score} / ${count}</b></div>`).join('')}
+  ${scores.map((s,i)=>`<div class="row score"><span>${safe(s.name)}</span>${tally(s.score,i)}<b>${s.score} / ${count}</b></div>`).join('')}
   <details><summary><span>What did <em>Hricha</em> pick?</span></summary>
   ${final?rounds.map((_,i)=>sheetFor(i)).join(''):sheetFor(roundIndex)}</details>${action}`)
   const sheet=app.querySelector('details')

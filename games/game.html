@@ -63,7 +63,7 @@ details p{max-width:none;border-bottom:1px solid #64162c30;padding-bottom:10px;m
 </style>
 <header><button class="small" id="brand"><span>♥</span> Hricha’s bach</button><button id="help" aria-label="How to play">?</button></header>
 <main id="app"></main>
-<dialog id="rules"><h3>How to play</h3><p>Hello from Chaini!!! I am not here, but I am HERE!!!</p><p>Instructions to play: Hricha joins as Hricha, others join w/ nicknames, all answers are matched to Hricha's (:<br>All the best and have fun!!!!</p><form method="dialog"><button class="btn">Got it</button></form></dialog>
+<dialog id="rules"><h3>How to play</h3><p>Hello from Chaini!!! I am not here, but I am HERE!!!</p><p>Instructions to play: Hricha joins as Hricha, others join w/ nicknames, all answers are matched to Hricha's (:<br>All the best and have fun!!!! Created by Chaini & Somi.</p><form method="dialog"><button class="btn">Got it</button></form></dialog>
 <template id="art">
 <svg id="toast" viewBox="0 0 300 200" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
 <defs>
@@ -127,7 +127,7 @@ function handoff(){
     return
   }
   if(picks.length)return entry(false)
-  show('<small>Pass one phone</small><h2>Hricha goes <em>first.</em></h2><p>Pick your favourites in secret, then pass the phone.</p>'+btn('start','I’m Hricha')+back())
+  show('<small>Pass one phone</small><h2>Hricha, you are up <em>first!</em></h2><p>Pick your favourites in secret, then pass the phone.</p>'+btn('start','I’m Hricha')+back())
   $('start').onclick=()=>play('Hricha')
 }
 function entry(live){

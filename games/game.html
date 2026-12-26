@@ -220,6 +220,23 @@ details[open] summary:after{transform:translateY(.1em) rotate(225deg)}
     <path d="M10 43V49H17V43M41 43V49H48V43M25 36H33" fill="var(--lilac)"/>
     <circle cx="14" cy="34" r="3" fill="white"/><circle cx="44" cy="34" r="3" fill="white"/>
   </g>
+  <g id="plane" transform="rotate(36 29 29)">
+    <path d="M25 20V10Q29-3 33 10V20L54 33V38L33 31V43L40 49V53L29 50L18 53V49L25 43V31L4 38V33Z" fill="var(--pink)"/>
+    <path d="M27 13H31M29 19V31" stroke="white" stroke-width="3"/>
+  </g>
+  <g id="resort">
+    <path d="M5 49H53M9 49V22H49V49" fill="var(--lilac)"/>
+    <path d="M5 22L14 10H44L53 22Z" fill="var(--pink)"/>
+    <path d="M22 49V40A7 7 0 0 1 36 40V49Z" fill="white"/>
+    <path d="M16 29V33M25 29V30M33 29V30M42 29V33M16 39V43M42 39V43" stroke-width="3"/>
+    <use href="#flash" transform="translate(47 10) scale(.68)" color="var(--candy)"/>
+  </g>
+  <g id="cottage">
+    <path d="M38 19V9H45V27M10 27V49H48V27L29 10Z" fill="#fff"/>
+    <path d="M4 27L29 5L54 27L50 31L29 13L8 31Z" fill="var(--pink)"/>
+    <path d="M22 49V39Q29 30 36 39V49Z" fill="var(--lilac)"/>
+    <use href="#heart" x="22" y="19" fill="var(--pink)"/>
+  </g>
   <g id="sakura">
     <path id="petal" d="M29 30C17 24 19 3 25 4L29 9L33 4C39 3 42 23 29 30Z" fill="var(--pink)"/>
     <use href="#petal" transform="rotate(72 29 30)"/>
@@ -431,9 +448,11 @@ const rounds = [
     questions:[
       ['Hricha is a…','Beach baby','Mountain girl'],
       ['For her honeymoon, Hricha would rather…','Travel light','Bring all her outfits. Chakri hai hi carry karne ko!'],
-      ['Window seat','Scenic train ride','Highway drive'],
+      ['Getting there','Scenic train ride','Highway drive'],
       ['Hricha’s ideal vacation','Springtime in Japan with cherry blossoms','Summertime in Italy with gelato'],
+      ['Which seat does Hricha pick on a flight?','Window seat','Aisle seat'],
       ['Hricha’s travel style','Let’s take it easy and chill by the water.','Let’s go! We need to see everything!'],
+      ['Where would Hricha rather stay?','A luxury resort','A cozy boutique Airbnb'],
       ['Honeymoon views','Snowy peaks','Sunny beaches']
     ]
   },
@@ -589,6 +608,7 @@ function roundResults(data){
   const motifs={
     'Chaat break':'chaat','One last square':'chocolate','Italian night':'italy',
     'Scenic train ride':'train','Highway drive':'roadtrip','Celebrity crush':'crush','A free Sunday':'sunday',
+    'Which seat does Hricha pick on a flight?':'plane','A luxury resort':'resort','A cozy boutique Airbnb':'cottage',
     'On the dance floor':'disco','Honeymoon views':'views','A love note':'letter','After the wedding':'rings',
     'True crime':'mystery','Horror':'ghost',
     'Write an email to customer service':'letter','Make a persuasive phone call to customer service':'handset',

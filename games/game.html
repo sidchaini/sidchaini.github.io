@@ -54,7 +54,6 @@ h1 em{position:relative}
 .glints{position:absolute;width:.51em;height:.66em;pointer-events:none}
 .glints:first-child{right:100%;top:.02em}
 .glints:last-child{left:98%;top:.76em}
-h1 em:after{content:"";position:absolute;left:0;right:-3%;bottom:-.11em;height:.14em;border-top:3px solid;border-radius:50%;transform:rotate(-4deg)}
 h3{font-size:36px;margin:12px 0}
 p{margin:16px auto 24px;max-width:32ch}
 .btn,input{display:block;width:min(310px,100%);margin:12px auto;border-radius:40px;border:1.5px solid var(--ink);padding:15px;text-align:center}
@@ -76,9 +75,13 @@ dialog::backdrop{background:#36234f80}
 #card:after{inset:auto 19px 12px auto;transform:rotate(180deg)}
 #card h3{font-size:clamp(34px,8vw,48px);margin:0 0 30px;font-style:italic}
 .choices{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;gap:4px}
-.choices button{font:normal clamp(21px,5.6vw,31px)/1.1 Georgia;letter-spacing:-.03em;padding:12px 0;overflow-wrap:anywhere}
+.choices button{font:normal clamp(21px,5.6vw,31px)/1.1 Georgia;letter-spacing:-.03em;padding:12px 0;overflow-wrap:anywhere;text-wrap:balance}
 .choices span{display:block;font:30px Georgia;margin-bottom:12px}
 .choices i{font:italic 18px Georgia}
+#card.long-prompt h3{font-size:clamp(27px,7.6vw,37px);line-height:1.04;margin-bottom:16px}
+#card.long-picks .choices button{font-size:clamp(18px,5vw,24px);line-height:1.16}
+#card.long-picks .choices{align-items:start}
+#card.long-picks .choices i{margin-top:12px;line-height:34px}
 .choices .dim{opacity:.32}
 progress{display:block;appearance:none;width:100%;height:4px;margin:0 0 20px;border:0;background:var(--track);accent-color:var(--accent)}
 progress::-webkit-progress-bar{background:var(--track)}
@@ -91,7 +94,7 @@ progress::-moz-progress-bar{background:var(--accent)}
 .score:first-of-type{border-top:1px solid #d4bce7}
 .score span{flex:1;min-width:0}
 .score b{font:italic 21px Georgia,serif;white-space:nowrap;letter-spacing:-.04em;min-width:2.7em;text-align:right}
-.tally{width:clamp(85px,33vw,153px);flex-shrink:0}
+.tally{width:clamp(108px,37vw,192px);flex-shrink:0}
 details{margin:28px 0 24px;scroll-margin-top:20px;background:#fff9fd;border:1.5px solid var(--violet);box-shadow:0 4px var(--lilac);border-radius:17px;text-align:left}
 summary{display:flex;align-items:center;justify-content:center;gap:14px;list-style:none;cursor:pointer;padding:18px 8px;letter-spacing:-.04em;font:clamp(22px,6.6vw,30px)/1.12 Georgia,serif;background:#ffe1f2;border-radius:16px}
 summary:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
@@ -262,6 +265,54 @@ details[open] summary:after{transform:translateY(.1em) rotate(225deg)}
     <path d="M20 11Q25 9 22 5M30 12Q35 9 32 4M6 49Q26 56 48 49Z" fill="none"/>
     <use href="#heart" transform="translate(20 28) scale(.85)" fill="white"/>
   </g>
+  <g id="cocoa">
+    <path d="M41 23C60 15 59 43 41 41" stroke-width="4"/>
+    <path d="M7 19H43V41Q43 51 33 51H17Q7 51 7 41Z" fill="var(--pink)"/>
+    <ellipse cx="25" cy="19" rx="18" ry="5" fill="#bd91da"/>
+    <g fill="#fff">
+      <rect x="12" y="11" width="10" height="10" rx="3" transform="rotate(-16 17 16)"/>
+      <rect x="25" y="10" width="11" height="10" rx="3" transform="rotate(16 30 15)"/>
+    </g>
+    <path d="M25 29V45M18 33L32 41M18 41L32 33" stroke="#fff" stroke-width="2.8"/>
+  </g>
+  <g id="chai">
+    <path d="M15 18L19 49Q29 54 39 49L43 18Z" fill="#fff"/>
+    <path d="M17 25H41L38 46Q29 49 20 46Z" fill="var(--pink)"/>
+    <ellipse cx="29" cy="18" rx="14" ry="3.5" fill="var(--lilac)"/>
+    <path d="M24 11Q27 9 24 7T25 2M33 10Q37 8 34 5M23 30L24 41M35 30L34 41" stroke-width="2"/>
+    <use href="#flash" transform="translate(9 30) scale(.7)" color="var(--candy)"/>
+    <use href="#flash" transform="translate(48 12) scale(.5)" color="var(--candy)"/>
+  </g>
+  <g id="food">
+    <path d="M5 37Q7 15 29 15T53 37Z" fill="var(--lilac)"/>
+    <path d="M3 37H55L49 44H9Z" fill="var(--pink)"/>
+    <path d="M14 30Q16 24 23 22" stroke="white" stroke-width="3"/>
+    <use href="#heart" x="22" y="2" fill="var(--pink)"/>
+    <path d="M19 49H39"/>
+  </g>
+  <g id="dessert">
+    <path d="M6 32L43 16Q52 22 52 32V48H6Z" fill="var(--pink)"/>
+    <path d="M6 32H52M7 40H51" stroke-width="2.3"/>
+    <path d="M6 32L43 16Q53 22 52 32H47Q43 43 39 32H31Q28 39 24 32Z" fill="#fff"/>
+    <circle cx="36" cy="17" r="6" fill="var(--pink)"/>
+    <path d="M36 11Q37 4 44 4"/>
+  </g>
+  <g id="shot" stroke="var(--violet)">
+    <path d="M12 15H46L40 50H18Z" fill="white"/>
+    <path d="M14 23H44L40 44H18Z" fill="currentColor" stroke="none"/>
+    <path d="M20 27L22 38" stroke="#fff" stroke-width="2.8"/>
+    <ellipse cx="29" cy="15" rx="17" ry="3" fill="#fff9fd"/>
+  </g>
+  <g id="jamun">
+    <use href="#shot" color="#bc8bdd"/>
+    <path d="M6 7L31 26" stroke="var(--ink)"/>
+    <ellipse cx="15" cy="14" rx="6" ry="9" transform="rotate(35 15 14)" fill="var(--lilac)"/>
+  </g>
+  <g id="jaljeera">
+    <use href="#shot" color="var(--pink)"/>
+    <path d="M33 14A10 10 0 0 1 53 14V16H33Z" fill="var(--lilac)"/>
+    <path d="M43 15V7M43 15L37 10M43 15L49 10" stroke-width="1.6"/>
+  </g>
   <g id="disco">
     <path d="M29 1V10"/>
     <circle cx="29" cy="31" r="21" fill="var(--lilac)"/>
@@ -298,13 +349,18 @@ details[open] summary:after{transform:translateY(.1em) rotate(225deg)}
 // Hricha's swipes supply the answer key.
 const questions = [
   ['Chaat break','Pani puri','Dahi puri'],
+  ['Hricha is a…','Beach baby','Mountain girl'],
   ['One last square','Dark chocolate','Milk chocolate'],
-  ['Italian night','Aglio e olio','Margherita'],
+  ['Italian night','Spaghetti Aglio e olio','Pizza Margherita'],
   ['Window seat','Scenic train ride','Highway drive'],
+  ['On a snowy winter evening, Hricha will drink…','Hot cocoa','Hot chocolate'],
   ['Celebrity crush','The one in yellow','The shorter one'],
+  ['Hricha’s perfect chai contains…','50% milk, 50% water with kadak adrak','100% milk with chai masala, Amrutulya style'],
   ['A free Sunday','Sleep in','Brunch out'],
+  ['Hricha would rather share…','Food','Dessert'],
   ['On the dance floor','Bollywood hits','2000s pop'],
   ['Honeymoon views','Snowy peaks','Sunny beaches'],
+  ['Hricha has to take a shot…','Jamun shot','Jaljeera shot'],
   ['A love note','Handwritten letter','Midnight voice note'],
   ['After the wedding','Straight to bed','One more dance']
 ]
@@ -355,6 +411,8 @@ function card(){
   show(`<small>${player==='Hricha'?'Your pick, Hricha':safe(player)+' · Guess her pick'} &nbsp; ${i+1} / ${total}</small><progress max="${total}" value="${i+1}"></progress>
   <div id="card"><h3>${safe(topic)}</h3><div class="choices"><button id="left"><span>←</span>${safe(left)}</button><i>or</i><button id="right"><span>→</span>${safe(right)}</button></div></div><p>Swipe or tap a side</p>${i?btn('undo','Undo last pick','link'):'<div style="height:40px"></div>'}`)
   const c=$('card')
+  c.classList.toggle('long-prompt',topic.length>23)
+  c.classList.toggle('long-picks',Math.max(left.length,right.length)>20)
   $('left').onclick=()=>choose(0)
   $('right').onclick=()=>choose(1)
   if(i)$('undo').onclick=()=>{if(!busy){answers.pop();card()}}
@@ -411,10 +469,14 @@ function results(group,data){
     'Chaat break':'chaat','One last square':'chocolate','Italian night':'italy',
     'Window seat':'travel','Celebrity crush':'crush','A free Sunday':'sunday',
     'On the dance floor':'disco','Honeymoon views':'views','A love note':'letter','After the wedding':'rings',
-    'Margherita':'pizza','Sleep in':'sleep','Sunny beaches':'beach','Midnight voice note':'voice'
+    'Pizza Margherita':'pizza','Sleep in':'sleep','Sunny beaches':'beach','Midnight voice note':'voice',
+    'Beach baby':'beach','Mountain girl':'views','Hot cocoa':'cocoa','Hot chocolate':'cocoa',
+    'Hricha’s perfect chai contains…':'chai','Food':'food','Dessert':'dessert',
+    'Jamun shot':'jamun','Jaljeera shot':'jaljeera'
   }
-  const tally=score=>`<svg class="tally" viewBox="0 0 ${total*17} 15" aria-hidden="true">
-    ${questions.map((_,i)=>`<use href="#heart" x="${i*17+1}" fill="${i<score?'var(--candy)':'none'}" stroke="${i<score?'var(--candy)':'#b193d4'}"/>`).join('')}
+  const heartX=i=>i*17+Math.floor(i/5)*7
+  const tally=score=>`<svg class="tally" viewBox="0 0 ${heartX(total-1)+17} 15" aria-hidden="true">
+    ${questions.map((_,i)=>`<use href="#heart" x="${heartX(i)+1}" fill="${i<score?'var(--candy)':'none'}" stroke="${i<score?'var(--candy)':'#b193d4'}"/>`).join('')}
   </svg>`
   show(`${$('prize').innerHTML}
   <small>${scores.length===1?'How well do you know Hricha?':'Who knows Hricha best?'}</small><h2><em>${winners.length>1?'It’s a tie!':safe(winners[0].name)+'!'}</em></h2>

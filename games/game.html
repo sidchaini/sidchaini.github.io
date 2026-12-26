@@ -129,11 +129,42 @@ details[open] summary:after{transform:translateY(.1em) rotate(225deg)}
   .wink~.choices button{padding-bottom:6px}
   #card+p{margin:12px auto}
 }
+
+/* The same four card backs appear for everyone until Hricha reveals a round. */
+#deck{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,2.4svh,22px);width:min(95%,345px,49svh);margin:0 auto 26px}
+#deck button{position:relative;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:16px;aspect-ratio:.82;background:#fbd1ea;color:var(--ink);box-shadow:0 4px var(--ink);transition:transform .18s}
+#deck button:nth-child(2),#deck button:nth-child(3){background:var(--lilac)}
+#deck button:disabled{opacity:1}
+#deck button:enabled:active{transform:translateY(3px);box-shadow:0 1px var(--ink)}
+#deck button:before{content:"";position:absolute;inset:7px;border:1px solid #8660be99;border-radius:11px}
+#deck .face{width:78%;display:block;overflow:visible}
+#deck .numeral{font:italic 36px Georgia,serif;letter-spacing:-.055em}
+#deck button.done{background:#fff9fd;box-shadow:0 3px #d5c1eb;color:var(--violet);border-color:var(--violet)}
+#deck .check{position:absolute;top:-6px;right:-6px;border:1px solid var(--violet);border-radius:50%;background:radial-gradient(circle at 34% 28%,white 10%,#ffedf8 38%,#d4bce9 84%,white);width:32px;height:32px;line-height:30px;font-size:19px;color:var(--accent);box-shadow:0 2px 3px #50347633}
+.deck-title{font-size:clamp(37px,7svh,54px);margin-bottom:clamp(18px,3.6svh,31px)}
+#deck+p{margin:0 auto 9px;font-size:15px}
+.room-info{font-size:13px;letter-spacing:.04em;margin:12px auto 6px;color:#694691;overflow-wrap:anywhere}
+.room-info b{letter-spacing:.12em}
+#resume{background:#fffafd;overflow-wrap:anywhere;padding:11px}
+#restore{overflow-wrap:anywhere}
+#restore p{margin:14px auto}
+.offline{font-size:14px;overflow-wrap:anywhere}
+.offline,.offline b{color:#79336d}
+#skip{font-size:15px}
+@media(max-height:700px){
+  .deck-title{margin-bottom:18px;font-size:35px}
+  .deck-label{margin-bottom:10px}
+  #deck{width:min(86%,42svh);gap:14px;margin-bottom:16px}
+  #resume{margin:6px auto;padding:9px}
+  #deck+p{font-size:14px}
+  #deck~.room-info{margin:6px auto}
+}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <header><button class="small" id="brand"><span>♥</span> Hricha’s bachelorette</button><button id="help" aria-label="How to play">?</button></header>
 <main id="app"></main>
-<dialog id="rules"><h3>How to play</h3><p>Hello from Chaini!!! I am not here, but I am HERE!!!</p><p>Instructions to play: Hricha joins as Hricha, others join w/ nicknames, all answers are matched to Hricha's (:<br>Stay in the same room for all the rounds. Each match earns one point.<br>All the best and have fun!!!! Created by Chaini & Somi.</p><form method="dialog"><button class="btn">Got it</button></form></dialog>
+<dialog id="rules"><h3>How to play</h3><p>Hello from Chaini!!! I am not here, but I am HERE!!!</p><p>Instructions to play: Hricha joins as Hricha, others join w/ nicknames, all answers are matched to Hricha's (:<br>Hricha picks a mystery card for each round. Each match earns one point.<br>Hricha, keep your hosting tab open. Friends, if you lose the connection, tap Rejoin or use the same room code and nickname in this browser.<br>All the best and have fun!!!! Created by Chaini & Somi.</p><form method="dialog"><button class="btn">Got it</button></form></dialog>
 <template id="art">
 <svg id="toast" viewBox="0 0 300 215" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
 <defs>
@@ -555,9 +586,9 @@ const rounds = [
     ]
   }
 ]
-let roundIndex=0, completed=[]
+let roundIndex=0, completed=rounds.map(()=>null)
 const current=()=>rounds[roundIndex]
-const lastRound=()=>roundIndex===rounds.length-1
+const lastRound=()=>rounds.every((_,i)=>completed[i])
 const fullCount=rounds.reduce((sum,r)=>sum+r.questions.length,0)
 const $=id=>document.getElementById(id), app=$('app')
 const safe=str=>String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -574,18 +605,70 @@ function show(html){
 }
 function reset(){location.reload()}
 $('help').onclick=()=>$('rules').showModal()
-$('brand').onclick=()=>{if(!mode||confirm('Leave this game? Your progress will be lost.'))reset()}
-function home(){
-  show($('art').innerHTML+btn('host','Host as Hricha')+btn('join','Join a room','btn alt')+btn('pass','Pass one phone','link'))
-  $('host').onclick=()=>connect(true)
-  $('join').onclick=()=>entry(true)
-  $('pass').onclick=()=>{mode='pass';handoff()}
+$('brand').onclick=()=>{
+  const warning=mode==='host'?'Leave and close the room for everyone?':
+    mode==='guest'?'Leave the room? You can rejoin from this browser.':'Leave this game? Your progress will be lost.'
+  if(!mode||finished||confirm(warning))reset()
 }
+
+function home(){
+  const saved=loadGuest()
+  show($('art').innerHTML+(saved?btn('resume','Rejoin '+saved.code+' as '+safe(saved.name)): '')+btn('host','Host as Hricha')+btn('join','Join a room','btn alt')+btn('pass','Pass one phone','link'))
+  if(saved)$('resume').onclick=()=>join(saved.code,saved.name)
+  $('host').onclick=startHost
+  $('join').onclick=()=>entry(true)
+  $('pass').onclick=()=>{mode='pass';openDeck()}
+}
+function roomInfo(){
+  return mode==='pass'?'':`<p class="room-info">Room <b>${safe(code)}</b></p>`
+}
+function openDeck(){
+  phase='menu'
+  picks=[]
+  answers=[]
+  if(mode==='host')sync()
+  showDeck()
+}
+function showDeck(){
+  const guest=mode==='guest',count=completed.filter(Boolean).length
+  const cards=rounds.map((_,i)=>{
+    const done=!!completed[i]
+    return `<button data-round="${i}" aria-label="Round ${i+1}${done?', complete':''}" ${guest||done?'disabled':''} class="${done?'done':''}">
+    <svg class="face" viewBox="0 0 104 124" aria-hidden="true">
+      <g fill="none" stroke="var(--violet)" stroke-width="1">
+        <path d="M52 13C40 26 24 20 18 44Q7 62 18 80C24 104 40 98 52 111C64 98 80 104 86 80Q97 62 86 44C80 20 64 26 52 13Z"/>
+        <ellipse cx="52" cy="62" rx="34" ry="40" fill="#fff9fd" fill-opacity=".56"/>
+      </g>
+      <use href="#heart" x="45" y="6" fill="var(--accent)"/>
+      <use href="#heart" transform="translate(59 118) rotate(180)" fill="var(--accent)"/>
+      <use href="#flash" transform="translate(13 62) scale(.55)" color="var(--violet)"/>
+      <use href="#flash" transform="translate(91 62) scale(.55)" color="var(--violet)"/>
+      <text class="numeral" x="51" y="74" fill="currentColor" text-anchor="middle">${['I','II','III','IV'][i]}</text>
+    </svg>${done?'<span class="check" aria-hidden="true">✓</span>':''}</button>`
+  }).join('')
+  show(`<small class="deck-label">${count} of ${rounds.length} rounds complete</small>
+    <h2 class="deck-title">${guest?'Hricha’s <em>pick</em>':'Pick a <em>round</em>'}</h2>
+    <div id="deck">${cards}</div>
+    <p>${guest?'Waiting for Hricha to turn over a card.':mode==='pass'?'Hricha picks first. Pass it on.':'Tap a card to reveal it for everyone.'}</p>
+    ${roomInfo()}${mode==='pass'&&!count?back():''}`)
+  if(guest)return
+  for(const card of $('deck').querySelectorAll('button:enabled')){
+    card.onclick=()=>{
+      const i=Number(card.dataset.round)
+      if(phase!=='menu'||completed[i])return
+      roundIndex=i
+      phase='play'
+      if(mode==='host')sync()
+      roundIntro()
+    }
+  }
+}
+
 function roundIntro(){
-  const {title,art,questions}=current()
+  const {title,art}=current()
   const cut=art==='chilli'?title.indexOf(' '):title.lastIndexOf(' ')
   const passing=mode==='pass'
-  const label=passing?'I’m Hricha':'Start round '+(roundIndex+1)
+  const label=passing?'I’m Hricha':'Start playing'
   show(`<svg class="round-art" viewBox="0 0 120 78" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">
     <use href="#${art}" transform="translate(25 4) scale(1.2)"/>
     <use href="#flash" color="var(--candy)" transform="translate(16 34) scale(.7)"/>
@@ -593,15 +676,13 @@ function roundIntro(){
     <use href="#flash" transform="translate(103 44) scale(.78)"/>
     <use href="#flash" color="var(--candy)" transform="translate(93 61) scale(.37)"/>
   </svg>
-  <small>Round ${roundIndex+1} of ${rounds.length} · ${questions.length} questions</small>
   <h2>${safe(title.slice(0,cut))} <em>${safe(title.slice(cut+1))}</em></h2>
-  ${passing?'<p>Hricha goes first. Pick your favourites in secret, then pass the phone.</p>':''}
-  ${btn('begin',label)}${passing&&!roundIndex?back():''}`)
+  ${btn('begin',label)}`)
   $('begin').onclick=()=>play(mode==='guest'?player:'Hricha')
 }
 function handoff(){
   if(!picks.length)return roundIntro()
-  if(roundIndex){
+  if(completed.some(Boolean)){
     if(picks.length===names.length)return roundResults(picks)
     const next=names[picks.length]
     show(`<small>${safe(current().title)}</small><h2>Pass to <em>${safe(next)}</em></h2>${btn('takePhone','I’m '+safe(next))}`)
@@ -619,12 +700,12 @@ function entry(live){
     e.preventDefault()
     let n=$('nick').value.trim()
     if(!n||taken(n))return alert('Pick another nickname.')
-    if(live){code=$('code').value.toUpperCase();player=n;connect(false)}
+    if(live)join($('code').value.toUpperCase(),n)
     else{names.push(n);play(n)}
   }
 }
 const taken=n=>names.some(v=>v.toLowerCase()===n.toLowerCase())
-function play(name){player=name;answers=[];card()}
+function play(name){player=name;answers=[];saveDraft();card()}
 function card(){
   busy=false
   const {title,questions}=current()
@@ -638,7 +719,7 @@ function card(){
   c.classList.toggle('long-picks',Math.max(left.length,right.length)>20)
   $('left').onclick=()=>choose(0)
   $('right').onclick=()=>choose(1)
-  if(i)$('undo').onclick=()=>{if(!busy){answers.pop();card()}}
+  if(i)$('undo').onclick=()=>{if(!busy){answers.pop();saveDraft();card()}}
   let x=null,dx=0
   c.onpointerdown=e=>{if(!busy&&e.isPrimary){x=e.clientX;dx=0;e.target.setPointerCapture(e.pointerId)}}
   c.onpointermove=e=>{
@@ -671,28 +752,34 @@ function choose(side){
   c.style.transform='translateX('+(side?120:-120)+'%) rotate('+(side?15:-15)+'deg)'
   c.style.opacity=0
   answers.push(side)
+  saveDraft()
   setTimeout(()=>{
     if(!c.isConnected)return
     if(answers.length<current().questions.length)return card()
-    show('<small>'+safe(player)+'</small><h2>Lock them <em>in?</em></h2>'+btn('lock','Lock in my picks')+btn('undo','Undo last pick','link'))
-    $('undo').onclick=()=>{answers.pop();card()}
-    $('lock').onclick=()=>{
-      if(mode==='pass'){picks.push(answers);handoff()}
-      else if(mode==='host'){picks[0]=answers;sync()}
-      else{waiting();channel.send({round:roundIndex,answers})}
-    }
+    confirmPicks()
   },185)
+}
+function confirmPicks(){
+  show('<small>'+safe(player)+'</small><h2>Lock them <em>in?</em></h2>'+btn('lock','Lock in my picks')+btn('undo','Undo last pick','link'))
+  $('undo').onclick=()=>{answers.pop();saveDraft();card()}
+  $('lock').onclick=()=>{
+    if(mode==='pass'){picks.push(answers);handoff()}
+    else if(mode==='host'){picks[0]=answers;sync()}
+    else{saveDraft(true);submitGuest()}
+  }
 }
 document.onkeydown=e=>{if(!$('rules').open&&!e.repeat&&['ArrowLeft','ArrowRight'].includes(e.key))choose(Number(e.key==='ArrowRight'))}
 function roundResults(data){
+  phase='scores'
   completed[roundIndex]=data
   const final=lastRound()
   if(final)finished=true
   const rank=sets=>names.slice(1).map((name,i)=>({
-    name,score:sets.reduce((sum,set)=>sum+set[i+1].filter((v,j)=>v===set[0][j]).length,0)
-  })).sort((a,b)=>b.score-a.score)
+    name,played:sets.some(set=>Array.isArray(set[i+1])),
+    score:sets.reduce((sum,set)=>sum+(set[i+1]||[]).filter((v,j)=>v===set[0][j]).length,0)
+  })).sort((a,b)=>Number(b.played)-Number(a.played)||b.score-a.score)
   const scores=rank(final?completed:[data])
-  const winners=scores.filter(s=>s.score===scores[0].score)
+  const winners=scores.filter(s=>s.played&&s.score===scores[0].score)
   const count=final?fullCount:current().questions.length
   const headline=final?(scores.length===1?'How well do you know Hricha?':'Who knows Hricha best?'):'Round '+(roundIndex+1)+' · '+safe(current().title)
   const motifs={
@@ -733,9 +820,9 @@ function roundResults(data){
   function sheetFor(index){
     const {title,questions}=rounds[index],set=completed[index]
     const breakdown=final?`<div class="round-title"><h3>${safe(title)}</h3>
-      ${rank([set]).map(s=>`<span>${safe(s.name)} ${s.score}/${questions.length}</span>`).join(' · ')}</div>`:''
+      ${rank([set]).map(s=>`<span>${safe(s.name)} ${s.played?s.score+'/'+questions.length:'Skipped'}</span>`).join(' · ')}</div>`:''
     return breakdown+'<ol class="picks">'+questions.map(([topic,l,r],i)=>{
-      const matches=names.slice(1).filter((_,j)=>set[j+1][i]===set[0][i])
+      const matches=names.slice(1).filter((_,j)=>set[j+1]?.[i]===set[0][i])
       const pick=[l,r][set[0][i]]
       const motif=motifs[pick]||motifs[topic]
       return `<li>
@@ -746,10 +833,10 @@ function roundResults(data){
       </li>`
     }).join('')+'</ol>'
   }
-  const action=final?btn('again','Play again'):mode==='guest'?'<p>Waiting for Hricha to start the next round. Keep this tab open.</p>':btn('nextRound','Next round · '+safe(rounds[roundIndex+1].title))
+  const action=final?btn('again','Play again'):mode==='guest'?'<p>Waiting for Hricha to start the next round. Keep this tab open.</p>':btn('nextRound','Back to the rounds')
   show(`${$('prize').innerHTML}
-  <small>${headline}</small><h2><em>${winners.length>1?'It’s a tie!':safe(winners[0].name)+'!'}</em></h2>
-  ${scores.map((s,i)=>`<div class="row score"><span>${safe(s.name)}</span>${tally(s.score,i)}<b>${s.score} / ${count}</b></div>`).join('')}
+  <small>${headline}</small><h2><em>${!winners.length?'No guesses':winners.length>1?'It’s a tie!':safe(winners[0].name)+'!'}</em></h2>
+  ${scores.map((s,i)=>`<div class="row score"><span>${safe(s.name)}</span>${s.played?tally(s.score,i):''}<b>${s.played?s.score+' / '+count:'Skipped'}</b></div>`).join('')}
   <details><summary><span>What did <em>Hricha</em> pick?</span></summary>
   ${final?rounds.map((_,i)=>sheetFor(i)).join(''):sheetFor(roundIndex)}</details>${action}`)
   const sheet=app.querySelector('details')
@@ -757,116 +844,347 @@ function roundResults(data){
     if(sheet.open)sheet.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
   }
   if(final)$('again').onclick=reset
-  else if(mode!=='guest')$('nextRound').onclick=()=>{
-    roundIndex++
-    picks=[]
-    if(mode==='host')sync()
-    roundIntro()
-  }
+  else if(mode!=='guest')$('nextRound').onclick=openDeck
 }
-// Live play. Only the host collects picks. Guests see scores after everyone locks in.
-let peer,channel,timer,started=false,finished=false,failed=false
+// Hricha owns the roster, the current submissions and the completed rounds.
+// The browser only saves a guest's own seat and unacknowledged choices.
+let phase='lobby',finished=false,peer,channel,guest,connected=false
+let attempt=0,timeout,retryTimer,lockTimer,wakeTimer,failures=0,lastReply=0
 const guests=new Map()
-function fail(message){
-  if(finished||failed)return
-  failed=true
-  clearTimeout(timer)
-  peer?.destroy()
-  show('<h2>Room <em>closed.</em></h2><p>'+safe(message)+'</p>'+btn('retry','Back to start')+btn('offline','Pass one phone','link'))
-  $('retry').onclick=reset
-  $('offline').onclick=()=>{mode='pass';names=['Hricha'];picks=[];completed=[];roundIndex=0;handoff()}
+const roomId=()=>'hricha-rooms-v2-'+code
+const now=()=>Date.now()
+const roomKey='hricha-party-v2'
+const validPicks=a=>Array.isArray(a)&&a.every(v=>v===0||v===1)
+function loadGuest(){
+  try{
+    const g=JSON.parse(localStorage.getItem(roomKey))
+    if(g && g.until>now() && /^[A-Z0-9]{5}$/.test(g.code) && typeof g.name==='string' &&
+      g.name.length<=18 && /^[a-f0-9]{32}$/.test(g.ticket))return g
+    localStorage.removeItem(roomKey)
+  }catch{}
 }
-function connect(host){
-  mode=host?'host':'guest'
-  show('<h2>Connecting<em>…</em></h2>'+back())
-  const unavailable=()=>fail('Couldn’t connect. Check the room code and internet, or play on one phone.')
-  timer=setTimeout(unavailable,20000)
-  const script=document.createElement('script')
-  script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'
-  script.onerror=unavailable
-  script.onload=()=>{
-    if(failed)return
-    if(host)code=Array.from(crypto.getRandomValues(new Uint8Array(5)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[v%32]).join('')
-    const id='hricha-bachelorette-'+rounds.map(r=>r.questions.length).join('-')+'-'+code
-    try{peer=host?new Peer(id):new Peer()}catch{return unavailable()}
-    peer.on('error',e=>{
-      if(host&&e.type==='webrtc')return
-      unavailable()
-    })
-    peer.on('open',()=>{
-      if(failed)return
-      if(host){clearTimeout(timer);sync();return}
-      channel=peer.connect(id,{reliable:true})
-      channel.on('open',()=>channel.send({name:player}))
-      channel.on('data',msg=>{
-        if(failed||finished)return
-        clearTimeout(timer)
-        if(msg.error)return fail(msg.error)
-        names=msg.names
-        if(!msg.started)return lobby()
-        if(msg.round<roundIndex)return
-        if(msg.picks)return roundResults(msg.picks)
-        if(!started||msg.round!==roundIndex){
-          started=true
-          roundIndex=msg.round
-          roundIntro()
-        }
-        else if(msg.ready.includes(player))waiting(msg.ready)
-      })
-      channel.on('close',()=>fail('The host disconnected. Rejoin if the room is still open.'))
-      channel.on('error',unavailable)
-    })
-    peer.on('connection',c=>host?accept(c):c.close())
+function saveGuest(){
+  guest.until=now()+12*60*60*1000
+  try{localStorage.setItem(roomKey,JSON.stringify(guest))}catch{}
+}
+function forgetGuest(){
+  try{if(loadGuest()?.ticket===guest?.ticket)localStorage.removeItem(roomKey)}catch{}
+}
+function saveDraft(locked=false){
+  if(mode!=='guest')return
+  guest.draft={round:roundIndex,answers:answers.slice(),locked}
+  saveGuest()
+}
+function join(room,name){
+  const saved=loadGuest()
+  code=room
+  mode='guest'
+  guest=saved?.code===code&&saved.name.toLowerCase()===name.toLowerCase()?saved:{
+    code,name,ticket:Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
   }
-  document.head.append(script)
+  player=guest.name
+  dial()
+}
+let library
+function loadPeer(){
+  if(window.Peer)return Promise.resolve()
+  if(!library)library=new Promise((resolve,reject)=>{
+    const script=document.createElement('script')
+    script.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'
+    script.onload=resolve
+    script.onerror=()=>{library=null;script.remove();reject()}
+    document.head.append(script)
+  })
+  return library
+}
+function send(c,msg){
+  if(!c?.open)return false
+  try{c.send(msg);return true}catch{return false}
+}
+function stopLink(){
+  ++attempt
+  clearTimeout(timeout)
+  clearTimeout(retryTimer)
+  clearTimeout(lockTimer)
+  clearTimeout(wakeTimer)
+  wakeTimer=null
+  connected=false
+  const old=peer
+  peer=channel=null
+  old?.destroy()
+}
+function connectScreen(){
+  if(guest?.joined){
+    show(`<div id="restore"><small>${safe(player)} · Room ${code}</small>
+      <h2>Reconnecting to<br>the <em>party…</em></h2>
+      <p>${failures>=2?'Check that Hricha’s room is still open. We’ll keep trying.':'We’ll try again automatically. Keep this tab open.'}</p>
+      ${btn('retry','Rejoin now')}${btn('back','Back to start','link')}</div>`)
+    $('retry').onclick=dial
+  }else show('<h2>Connecting<em>…</em></h2>'+back())
+}
+function noConnection(message,denied=false){
+  stopLink()
+  if(denied){
+    if(!guest.joined)forgetGuest()
+    guest.joined=false
+  }
+  if(mode==='guest'&&guest.joined&&!denied){
+    connectScreen()
+    retryTimer=setTimeout(dial,Math.min(12000,900*2**Math.min(failures++,4)))
+    return
+  }
+  show(`<h2>Can’t connect <em>yet.</em></h2><p>${safe(message)}</p>
+    ${!denied?btn('retry','Try again'):''}${mode==='host'?btn('offline','Pass one phone','btn alt'):''}${btn('back','Back to start','link')}`)
+  if($('retry'))$('retry').onclick=mode==='host'?startHost:dial
+  if($('offline'))$('offline').onclick=()=>{mode='pass';openDeck()}
+}
+const trouble='Check your connection and the room code. Hricha’s hosting tab needs to stay open.'
+async function dial(){
+  stopLink()
+  const id=attempt
+  const valid=()=>id===attempt&&!finished
+  const failed=()=>{if(valid())noConnection(trouble)}
+  connectScreen()
+  timeout=setTimeout(failed,15000)
+  try{
+    await loadPeer()
+    if(!valid())return
+    const p=peer=new Peer()
+    p.on('error',e=>{if(!connected||!channel?.open||e.type==='webrtc')failed()})
+    p.on('close',failed)
+    p.on('connection',c=>c.close())
+    p.on('open',()=>{
+      if(!valid()||channel)return
+      let c
+      try{c=channel=p.connect(roomId(),{reliable:true})}catch{return failed()}
+      c.on('error',failed)
+      c.on('close',failed)
+      c.on('open',()=>{
+        if(!valid())return
+        if(!loadGuest())saveGuest()
+        if(!send(c,{name:player,ticket:guest.ticket}))failed()
+      })
+      c.on('data',msg=>{
+        if(!valid()||!msg)return
+        if(msg.error)return noConnection(msg.error,true)
+        lastReply=now()
+        clearTimeout(wakeTimer)
+        wakeTimer=null
+        if(msg.pong)return
+        if(!msg.names||!msg.names.includes(player))return
+        clearTimeout(timeout)
+        const fresh=!connected
+        connected=guest.joined=true
+        failures=0
+        receive(msg,fresh)
+      })
+    })
+  }catch{failed()}
+}
+function submitGuest(){
+  waiting()
+  clearTimeout(lockTimer)
+  lockTimer=setTimeout(()=>noConnection(trouble),9000)
+  if(!send(channel,{round:roundIndex,answers:guest.draft.answers}))noConnection(trouble)
+}
+function receive(msg,fresh){
+  const changed=fresh||phase!==msg.phase||roundIndex!==msg.round
+  phase=msg.phase
+  roundIndex=msg.round
+  completed=msg.completed
+  names=msg.names
+  const locked=msg.ready.includes(player)
+  const skipped=msg.skipped.includes(player)
+  if(phase!=='play'||locked||skipped||guest.draft?.round!==roundIndex){
+    guest.draft=null
+    clearTimeout(lockTimer)
+  }
+  saveGuest()
+  if(phase==='lobby')return lobby(msg.offline)
+  if(phase==='menu'){if(changed)showDeck();return}
+  if(phase==='scores'){
+    if(changed)roundResults(completed[roundIndex])
+    if(finished)forgetGuest()
+    return
+  }
+  if(locked||skipped)return waiting(msg.ready,msg.skipped)
+  if(!changed)return // Other players locking in must not reset an active card.
+  const d=guest.draft
+  if(!d||!validPicks(d.answers)||d.answers.length>current().questions.length)return roundIntro()
+  answers=d.answers.slice()
+  if(answers.length===current().questions.length)return d.locked?submitGuest():confirmPicks()
+  card()
+}
+// Heartbeats also catch a silent data channel after a phone wakes.
+function checkGuest(){
+  if(!connected||wakeTimer)return
+  if(now()-lastReply>17000||!send(channel,{ping:true}))noConnection(trouble)
+}
+function wake(){
+  if(document.hidden||finished)return
+  if(mode==='guest'&&guest?.joined){
+    if(!connected||!channel?.open)return dial()
+    // A sleeping phone may still have a good link. Give it a chance to answer.
+    clearTimeout(wakeTimer)
+    wakeTimer=setTimeout(dial,3500)
+    if(!send(channel,{ping:true}))dial()
+  }
+  if(mode==='host')checkHost()
+}
+document.addEventListener('visibilitychange',wake)
+window.addEventListener('online',wake)
+window.addEventListener('pageshow',e=>{if(e.persisted)wake()})
+setInterval(()=>{
+  if(mode==='host')checkHost()
+  if(mode==='guest'&&!finished)checkGuest()
+},4000)
+
+let hosting=false,repairTimer
+function startHost(){
+  mode='host'
+  code=Array.from(crypto.getRandomValues(new Uint8Array(5)),v=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[v%32]).join('')
+  connectScreen()
+  hostLink()
+}
+async function hostLink(){
+  const id=++attempt
+  const problem=()=>{
+    if(id!==attempt)return
+    if(!hosting)return noConnection('Couldn’t open a room. Check your internet connection and try again.')
+    clearTimeout(repairTimer)
+    repairTimer=setTimeout(()=>{
+      if(id!==attempt)return
+      if(!peer||peer.destroyed)return hostLink()
+      if(peer.disconnected){
+        try{peer.reconnect()}catch{problem()}
+      }
+    },3000)
+  }
+  if(!hosting)timeout=setTimeout(problem,16000)
+  try{
+    await loadPeer()
+    if(id!==attempt)return
+    const p=peer=new Peer(roomId())
+    p.on('open',()=>{
+      if(id!==attempt)return
+      clearTimeout(timeout)
+      clearTimeout(repairTimer)
+      if(!hosting){hosting=true;sync()}
+    })
+    p.on('connection',c=>{if(id===attempt)accept(c);else c.close()})
+    p.on('disconnected',problem)
+    p.on('close',problem)
+    p.on('error',e=>{
+      if(!hosting||!['webrtc','peer-unavailable'].includes(e.type))problem()
+    })
+  }catch{problem()}
+}
+function checkHost(){
+  if(!hosting)return
+  let changed=false
+  for(const g of guests.values()){
+    if(g.online&&(!g.link?.open||now()-g.seen>18000)){g.online=false;changed=true}
+  }
+  if(changed)sync()
 }
 function accept(c){
-  let name
-  c.on('data',m=>{
-    if(failed||finished||!m)return
-    if(!name){
-      const n=typeof m.name==='string'?m.name.trim():''
-      if(started)return c.send({error:'This game has already started.'})
-      if(!n||n.length>18||taken(n))return c.send({error:'Try a different nickname.'})
-      name=n
-      guests.set(name,c)
-      names.push(name)
-    }else{
-      const i=names.indexOf(name)
-      if(!started||m.round!==roundIndex||i<1||picks[i]||!Array.isArray(m.answers)||m.answers.length!==current().questions.length||!m.answers.every(v=>v===0||v===1))return
-      picks[i]=m.answers
-    }
+  let seat=null,name=''
+  const lost=()=>{
+    if(!seat||seat.link!==c)return
+    seat.online=false
+    seat.link=null
     sync()
-  })
-  function lost(){
-    if(!name||failed||finished||!guests.delete(name))return
-    if(started){
-      if(!lastRound()||!picks[names.indexOf(name)])fail(name+' disconnected. Start a fresh room or pass one phone.')
-    }else{names=names.filter(n=>n!==name);sync()}
   }
   c.on('close',lost)
   c.on('error',lost)
+  c.on('data',m=>{
+    if(!m||!c.open)return
+    if(!seat){
+      name=typeof m.name==='string'?m.name.trim():''
+      const reject=message=>{
+        send(c,{error:message})
+        setTimeout(()=>c.close?.(),500)
+      }
+      if(!name||name.length>18||typeof m.ticket!=='string'||!/^[a-f0-9]{32}$/.test(m.ticket))return reject('Check your nickname and reload the latest game.')
+      const prior=guests.get(name)
+      if(prior){
+        if(m.ticket!==prior.ticket)return reject('That nickname is taken. Rejoin with the browser you used to play.')
+      }else{
+        if(phase!=='lobby')return reject('This game has started. Use your original browser and nickname to rejoin.')
+        if(taken(name))return reject('Try a different nickname.')
+        names.push(name)
+        guests.set(name,{ticket:m.ticket})
+      }
+      seat=guests.get(name)
+      const replaced=seat.link
+      seat.link=c
+      if(replaced&&replaced!==c){
+        send(replaced,{error:'Your seat is open in another tab.'})
+        setTimeout(()=>replaced.close?.(),250)
+      }
+      seat.seen=now()
+      seat.online=true
+      return sync()
+    }
+    if(seat.link!==c)return
+    const returning=!seat.online
+    seat.online=true
+    seat.seen=now()
+    if(m.ping){
+      send(c,{pong:true})
+      if(returning)sync()
+      return
+    }
+    const i=names.indexOf(name)
+    if(phase==='play'&&m.round===roundIndex&&i>0&&picks[i]===undefined&&
+       validPicks(m.answers)&&m.answers.length===current().questions.length){
+      picks[i]=m.answers.slice()
+    }
+    // A duplicate lock gets its acknowledgement again, without changing the score.
+    sync()
+  })
 }
+const away=()=>names.slice(1).filter(n=>!guests.get(n)?.online)
 function sync(){
-  const ready=names.filter((n,i)=>picks[i])
-  const done=started&&ready.length===names.length
-  for(const c of guests.values())if(c.open)c.send({names,round:roundIndex,started,ready,...(done?{picks}:{})})
+  const ready=names.filter((n,i)=>Array.isArray(picks[i]))
+  const skipped=names.filter((n,i)=>picks[i]===null)
+  const done=phase==='play'&&ready.length+skipped.length===names.length
+  if(done){
+    completed[roundIndex]=picks
+    phase='scores'
+  }
+  // Only completed rounds are shared. Never send in-progress picks or guest tickets.
+  const snapshot={names,phase,round:roundIndex,ready,skipped,offline:away(),completed}
+  for(const g of guests.values())if(g.online)send(g.link,snapshot)
   if(done)return roundResults(picks)
-  if(!started)lobby()
-  else if(picks[0])waiting(ready)
+  if(phase==='lobby')lobby(snapshot.offline)
+  else if(phase==='play'&&picks[0])waiting(ready,skipped)
 }
-function lobby(){
+function lobby(offline){
   show(`<small>Room code</small><h2 style="letter-spacing:.06em">${safe(code)}</h2>
-  ${names.map((n,i)=>'<div class="row">'+safe(n)+'<b>'+(i?'♥':'Bride')+'</b></div>').join('')}
-  <p>${names.length===1?"Waiting for a friend":names.length+" players here"} · Keep this tab open</p>
+  ${names.map((n,i)=>'<div class="row">'+safe(n)+'<b>'+(!i?'Bride':offline.includes(n)?'Offline':'♥')+'</b></div>').join('')}
+  <p>${names.length===1?'Waiting for a friend':names.length-offline.length+' players here'} · Keep this tab open</p>
   ${mode==='host'?btn('start','Start playing'):'<p>Waiting for Hricha to start</p>'}${back()}`)
   if($('start')){
-    $('start').disabled=names.length<2
-    $('start').onclick=()=>{started=true;sync();roundIntro()}
+    $('start').disabled=names.length-offline.length<2
+    $('start').onclick=openDeck
   }
 }
-function waiting(ready){
-  show('<small>'+safe(player)+'</small><h2>'+(ready?'Locked <em>in.</em>':'Sending<em>…</em>')+'</h2><p>'+(ready?ready.length+' of '+names.length+' finished. Keep this tab open.':'Keep this tab open.')+'</p>')
+function waiting(ready,skipped=[]){
+  const missing=mode==='host'?away().filter(n=>!ready.includes(n)&&!skipped.includes(n)):[]
+  const status=skipped.includes(player)?'Round skipped':ready?'Locked <em>in.</em>':'Sending<em>…</em>'
+  show(`<small>${safe(player)}</small><h2>${status}</h2>
+    <p>${ready?ready.length+' of '+(names.length-skipped.length)+' locked in. ':''}Keep this tab open.</p>
+    ${missing.length?'<p class="offline">Offline · <b>'+missing.map(safe).join(', ')+'</b></p>'+btn('skip','Skip offline players this round','btn alt'):''}
+    ${roomInfo()}`)
+  if($('skip'))$('skip').onclick=()=>{
+    if(!confirm('Skip '+missing.join(', ')+' for this round? They keep earlier points and can join the next round.'))return
+    for(const n of missing){
+      const i=names.indexOf(n)
+      if(!guests.get(n).online&&picks[i]===undefined)picks[i]=null
+    }
+    sync()
+  }
 }
 home()
 </script>
